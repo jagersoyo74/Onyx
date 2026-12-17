@@ -1133,6 +1133,8 @@ document.addEventListener('change',function(e){
   }
 });
 document.addEventListener('input',function(e){var id=e.target.id;if(id==='q-rs')fillRs();if(id==='q-mb')fillMb();if(id==='flt')board()});
+var RECOV='9668eb503f36841cd02c13d1b7f7a06e';
+act.forgot=function(){var v=window.prompt('Entre la phrase de récupération.');if(!v)return;if(hcode(v.trim())===RECOV){delete S.ecode;save();eSet(false);renderLock();toast('Code effacé. Crée-en un nouveau.')}else toast('Phrase incorrecte.')};
 document.addEventListener('submit',function(e){
   var f=e.target.id;if(!f)return;e.preventDefault();
   if(f==='f-search')search(true);
@@ -1402,7 +1404,7 @@ ensureCodes();
 function renderLock(){
   $('#space-e .app').classList.add('lk');
   var first=!S.ecode;
-  $('#e-main').innerHTML='<form class="box lockc" id="f-lock"><h2>'+(first?'Crée ton code entreprise':'Espace entreprise')+'</h2><p class="hint">'+(first?'Ce code protège l\'espace entreprise sur cet appareil. Choisis-en un d\'au moins 4 caractères et garde-le.':'Entre le code entreprise pour continuer.')+'</p><div class="field"><label for="l-code">Code</label><input id="l-code" type="password" inputmode="text" autocomplete="off" required></div>'+(first?'<div class="field"><label for="l-code2">Confirme le code</label><input id="l-code2" type="password" autocomplete="off" required></div>':'')+'<p class="err" id="err-l" role="alert"></p><button class="btn" type="submit" style="width:100%">'+(first?'Enregistrer le code':'Entrer')+'</button></form>';
+  $('#e-main').innerHTML='<form class="box lockc" id="f-lock"><h2>'+(first?'Crée ton code entreprise':'Espace entreprise')+'</h2><p class="hint">'+(first?'Ce code protège l\'espace entreprise sur cet appareil. Choisis-en un d\'au moins 4 caractères et garde-le.':'Entre le code entreprise pour continuer.')+'</p><div class="field"><label for="l-code">Code</label><input id="l-code" type="password" inputmode="text" autocomplete="off" required></div>'+(first?'<div class="field"><label for="l-code2">Confirme le code</label><input id="l-code2" type="password" autocomplete="off" required></div>':'')+'<p class="err" id="err-l" role="alert"></p><button class="btn" type="submit" style="width:100%">'+(first?'Enregistrer le code':'Entrer')+'</button>'+(first?'':'<button class="btn ghost" type="button" data-act="forgot" style="width:100%;margin-top:8px">Code oublié</button>')+'</form>';
   setTimeout(function(){var i=$('#l-code');if(i)i.focus()},50);
 }
 document.addEventListener('submit',function(e){
