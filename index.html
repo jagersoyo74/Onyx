@@ -1134,7 +1134,8 @@ document.addEventListener('change',function(e){
 });
 document.addEventListener('input',function(e){var id=e.target.id;if(id==='q-rs')fillRs();if(id==='q-mb')fillMb();if(id==='flt')board()});
 var RECOV='9668eb503f36841cd02c13d1b7f7a06e';
-act.forgot=function(){var v=window.prompt('Entre la phrase de récupération.');if(!v)return;if(hcode(v.trim())===RECOV){delete S.ecode;save();eSet(false);renderLock();toast('Code effacé. Crée-en un nouveau.')}else toast('Phrase incorrecte.')};
+act.forgot=function(b){var f=$('#f-lock');if(!f||$('#rc-box'))return;b.hidden=true;f.insertAdjacentHTML('beforeend','<div id="rc-box" style="margin-top:14px;text-align:left"><div class="field"><label for="rc-in">Phrase de récupération</label><input id="rc-in" autocomplete="off" autocapitalize="off" placeholder="onyx-..."></div><p class="err" id="err-rc" role="alert"></p><button class="btn" type="button" data-act="forgotok" style="width:100%;margin-top:8px">Valider</button></div>');setTimeout(function(){$('#rc-in').focus()},30)};
+act.forgotok=function(){var v=($('#rc-in').value||'').trim();if(hcode(v)===RECOV){delete S.ecode;save();eSet(false);renderLock();toast('Code effacé. Crée-en un nouveau.')}else $('#err-rc').textContent='Phrase incorrecte.'};
 document.addEventListener('submit',function(e){
   var f=e.target.id;if(!f)return;e.preventDefault();
   if(f==='f-search')search(true);
