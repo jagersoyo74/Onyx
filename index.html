@@ -411,7 +411,7 @@ footer .brand{color:var(--gold)}footer .brand small{color:#b9ac96}
 <nav class="tabbar" id="tabbar" aria-label="Navigation rapide">
   <a href="#accueil" data-pg="accueil"><svg class="f" viewBox="0 0 24 24"><use href="#car"/></svg><span>Réserver</span></a>
   <a href="#suivi" data-pg="suivi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Suivi</span></a>
-  <a href="#cercle" data-pg="cercle"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Cercle</span></a>
+  <a href="#chauffeurs" data-pg="chauffeurs"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.800 3.300-5.500 6.500-5.500s5.700 1.700 6.500 5.500"/><circle cx="17.500" cy="9" r="2.500"/><path d="M17 14.200c2.300.2 3.900 1.700 4.500 4.800"/></svg><span>Chauffeurs</span></a>
   <a href="#mes-courses" data-pg="mes-courses"><svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg><span>Mes courses</span></a>
   <button type="button" id="menu2" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg><span>Plus</span></button>
 </nav>
@@ -750,7 +750,7 @@ function renderCatalog(){
   $('#cab').innerHTML=CABS.map(function(c,i){return '<article'+(i===1?' class="hl"':'')+'><div class="seat"><svg width="'+(sz[i]||50)+'" height="'+(sz[i]||50)+'" aria-hidden="true"><use href="#car"/></svg></div><h3>'+esc(c.n)+'</h3><span class="mult">'+(MULT[i]===1?'Tarif de base':'× '+String(MULT[i]).replace('.',',')+' le tarif de base')+' · '+RATE[i]+' point'+(RATE[i]>1?'s':'')+' par $</span><p class="hint" style="color:inherit;opacity:.8">'+esc(c.desc)+'</p><ul>'+c.perks.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul></article>'}).join('');
   $('#roles').innerHTML=S.cfg.jobs.map(function(j){return '<div><b>'+esc(j.n)+'</b><span>'+esc(j.d)+'</span></div>'}).join('');
   opts($('#j-role'),S.cfg.jobs.map(function(j){return '<option>'+esc(j.n)+'</option>'}).join(''),true);
-  $('#tiles').innerHTML=[['lieux','Lieux',(AP.length-1)+' lieux desservis depuis le QG','Explorer'],['gammes','Gammes',CLS.join(', '),'Comparer'],['cercle','Cercle Onyx','Points, niveaux et récompenses','Ma carte'],['suivi','Suivi','Les courses en direct','Voir le suivi'],['recrutement','Recrutement',S.cfg.jobs.length+' postes ouverts','Postuler']].map(function(t){return '<a class="tl" href="#'+t[0]+'"><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span><em>'+esc(t[3])+' →</em></a>'}).join('');
+  $('#tiles').innerHTML=[['lieux','Lieux',(AP.length-1)+' lieux desservis depuis le QG','Explorer'],['gammes','Gammes',CLS.join(', '),'Comparer'],['cercle','Cercle Onyx','Points, niveaux et récompenses','Ma carte'],['chauffeurs','Chauffeurs','Fiches, notes et tarifs','Voir les fiches'],['suivi','Suivi','Tes courses en cours','Voir le suivi'],['recrutement','Recrutement',S.cfg.jobs.length+' postes ouverts','Postuler']].map(function(t){return '<a class="tl" href="#'+t[0]+'"><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span><em>'+esc(t[3])+' →</em></a>'}).join('');
   renderLoyalty();renderMine();drawMap();
 }
 
@@ -770,7 +770,7 @@ function search(nav){
     var past=isT&&x.dep<nm,cap=capOf(x.ac),off=past||x.st==='cancelled'||x.taken,badge='',btn='';
     if(x.st==='cancelled')badge='<span class="pill late">Annulé</span>';else if(x.taken)badge='<span class="pill mute">Réservé</span>';else if(past)badge='<small class="hint">Passé</small>';else if(x.st==='delayed')badge='<span class="pill go">Retard +'+x.delay+' min</span>';
     if(!off){if(pax>cap)btn='<span class="pill mute">Max '+cap+' passagers</span>';else btn='<button class="btn sm" data-act="book" data-i="'+i+'" type="button">Choisir</button>'}
-    h+='<div class="fl'+(off?' off':'')+'"><div class="t">'+hm(x.dep+x.delay)+'<small>'+esc(A.city)+'</small></div><div class="mid"><span>'+x.dur+' min</span><i></i><svg><use href="#car"/></svg><i></i><span>'+hm(x.arr+x.delay)+'</span></div><div class="meta"><b>'+esc(x.drv)+'</b>'+esc(x.ac)+' · '+esc(x.no)+'</div><div class="price"><b>'+money(x.price)+'</b>'+badge+' '+btn+'</div></div>';
+    h+='<div class="fl'+(off?' off':'')+'"><div class="t">'+hm(x.dep+x.delay)+'<small>'+esc(A.city)+'</small></div><div class="mid"><span>'+x.dur+' min</span><i></i><svg><use href="#car"/></svg><i></i><span>'+hm(x.arr+x.delay)+'</span></div><div class="meta"><b><a href="#chauffeurs" data-act="fiche" data-n="'+esc(x.drv)+'" style="color:inherit;text-decoration:underline dotted">'+esc(x.drv)+'</a></b>'+esc(x.ac)+' · '+esc(x.no)+'</div><div class="price"><b>'+money(x.price)+'</b>'+badge+' '+btn+'</div></div>';
   });
   $('#flights').innerHTML=h||'<p class="hint">Aucun chauffeur disponible.</p>';
   if(nav)go('offres');
@@ -1377,6 +1377,9 @@ act.pickok=function(){
   var sel=$('#'+pickW);if(!$$('option',sel).some(function(o){return o.value===c}))sel.insertAdjacentHTML('afterbegin','<option value="'+esc(c)+'">📍 '+esc(S.pts[c])+'</option>');else $$('option',sel).forEach(function(o){if(o.value===c)o.textContent='📍 '+S.pts[c]});
   sel.value=c;save();closeOv();toast('Point enregistré.');
 };
+
+act.fiche=function(b,e){var c=S.crew.filter(function(x){return x.name===b.dataset.n})[0];if(!c)return;openOv(ficheHTML(c).replace('class="fc"','class="fc" style="box-shadow:none;padding:6px 0 0"'))};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-act=fiche]');if(a)e.preventDefault()});
 seedRates();
 
 /* Routage par hash : une page à la fois */
