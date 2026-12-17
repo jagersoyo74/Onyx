@@ -78,6 +78,7 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 .pg-h p{margin:0;color:#dccfb8;max-width:40em}
 .pg-h .eyebrow{color:var(--gold)}
 .sec{padding:48px 0 72px}
+.wrap.sec{padding-left:20px;padding-right:20px}
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 85% 20%,#d9b46a44,transparent 60%),linear-gradient(180deg,#0a0a0d,#2a2217 62%,#a07a3c);padding:64px 0 44px}
 .hero svg.sky{position:absolute;inset:0;width:100%;height:100%}
 .hero .wrap{position:relative;z-index:2}
@@ -156,6 +157,7 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 </style>
 <section class="page" id="pg-lieux">
   <div class="pg-h"><div class="wrap"><span class="eyebrow">Lieux desservis</span><h1>Où doit-on vous conduire ?</h1><p>Prix « dès », gamme Business, depuis le QG. Touche une carte pour voir les chauffeurs disponibles.</p></div></div>
+  <div class="wrap sec" style="padding-bottom:0"><div class="mapbox"><svg id="mapsvg" viewBox="0 0 850 1200" role="img" aria-label="Carte de Los Santos et du comté de Blaine"></svg><div id="mapinfo"></div></div></div>
   <div class="wrap sec"><div class="dest" id="dest"></div></div>
 </section>
 
@@ -438,6 +440,15 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .app.lk{grid-template-columns:1fr;max-width:480px;margin:40px auto}.app.lk .side{display:none}
 .lockc{text-align:center}.lockc h2{margin:0 0 6px}.lockc .field{text-align:left;margin:14px 0}
 .lockc input,#d-code{letter-spacing:.3em;text-align:center;font-size:20px}
+.mapbox{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+#mapsvg{width:100%;height:auto;max-height:78vh;background:#16324a;border-radius:22px;display:block}
+#mapinfo{background:#fff;border-radius:22px;padding:18px;position:sticky;top:84px}
+#mapinfo h3{margin:0 0 4px;font-family:var(--fd)}
+#mapinfo .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #f0ece4;font-size:14px}
+#mapinfo .row:first-of-type{border-top:0}
+.mk{cursor:pointer}.mk circle{transition:r .15s}.mk:hover circle.d{r:17}
+.mk text{font-family:var(--ff);font-weight:800;paint-order:stroke;stroke:#0d2233;stroke-width:5px;fill:#fff;font-size:25px;pointer-events:none}
+@media (max-width:820px){.mapbox{grid-template-columns:1fr}#mapinfo{position:static}#mapsvg{max-height:none}}
 /* Espace chauffeur */
 .dwrap{padding-top:26px;padding-bottom:60px;max-width:900px}
 .dh{background:linear-gradient(135deg,#0d0d10,#2c2415);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -473,7 +484,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
   .side{position:sticky;top:68px;z-index:30}
 }
 @media (max-width:640px){
-  .wrap{padding:0 16px}
+  .wrap{padding:0 16px}.wrap.sec{padding-left:16px;padding-right:16px}
   .hero{padding:36px 0 26px}.hero p.lead{font-size:16px;margin:12px 0 22px}
   .book{padding:16px;border-radius:18px}
   .pg-h{padding:30px 0}.sec{padding:30px 0 48px}
@@ -552,22 +563,25 @@ var DEF={
   comm:{rate:20,weeks:2,tiers:[{n:'Standard',rides:0,avg:0,cut:0},{n:'Régulier',rides:5,avg:4,cut:2},{n:'Confirmé',rides:10,avg:4.5,cut:4},{n:'Élite',rides:20,avg:4.7,cut:6}]},
   brand:{name:'ONYX',tag:'PRIVATE CHAUFFEUR',eyebrow:'Chauffeur privé · Los Santos',title:'Chaque trajet,',accent:'une arrivée en grand.',lead:'Berlines, SUV, limousines et hélicoptère avec chauffeur en tenue. Réserve ta course en quelques secondes et cumule des points dans le Cercle Onyx.',footer:'Service de chauffeur privé de San Andreas. QG : Maze Bank Tower, Downtown.',discord:''},
   notice:{on:false,text:''},
-  pricing:{base:40,perKm:5.5,durBase:4,durPerKm:.35},
+  pricing:{base:60,perKm:70,durBase:4,durPerKm:1.2,road:1.3},
   offsets:['0','10','20','30','45','60'],
   airports:[
-    {c:'MBT',n:'Maze Bank Tower',city:'Downtown',x:52,y:70,d:'Le QG de Onyx, au pied des tours du centre d\'affaires.',g1:'#1f2a44',g2:'#d9a45c'},
-    {c:'LSA',n:'Aéroport international de Los Santos',city:'Aéroport LSIA',x:40,y:90,d:'Accueil à la sortie des vols, bagages pris en charge.',g1:'#1d3a6a',g2:'#e0903b'},
-    {c:'VIN',n:'Vinewood Hills',city:'Vinewood Hills',x:48,y:56,d:'Villas, panoramas et soirées sur les collines.',g1:'#3b1a5a',g2:'#f0a06a'},
-    {c:'CAS',n:'Diamond Casino & Resort',city:'Diamond Casino',x:60,y:62,d:'Arrivée sur le tapis rouge, voiturier inclus.',g1:'#4a0f2a',g2:'#e7b64a'},
-    {c:'DPR',n:'Del Perro Pier',city:'Del Perro',x:26,y:68,d:'Jetée, plages et restaurants face au Pacifique.',g1:'#0f4a6a',g2:'#f2c27a'},
-    {c:'MRP',n:'Mirror Park',city:'Mirror Park',x:62,y:76,d:'Quartier branché, cafés et lac au coucher du soleil.',g1:'#2f5a3f',g2:'#e6c86a'},
-    {c:'SSA',n:'Sandy Shores',city:'Sandy Shores',x:66,y:40,d:'Désert, motels et couchers de soleil sur l\'Alamo Sea.',g1:'#7a3a14',g2:'#f2b25c'},
-    {c:'PLB',n:'Paleto Bay',city:'Paleto Bay',x:36,y:8,d:'Côte nord, forêts du Chiliad et ambiance de bord de mer.',g1:'#173f4f',g2:'#7fc0c9'}],
+    {c:'MBT',n:'Maze Bank Tower',city:'Downtown',x:46.2,y:73.5,d:'Le QG de Onyx, au pied des tours du centre d\'affaires.',g1:'#1f2a44',g2:'#d9a45c'},
+    {c:'LSA',n:'Aéroport international de Los Santos',city:'Aéroport LSIA',x:34.9,y:89.4,d:'Accueil à la sortie des vols, bagages pris en charge.',g1:'#1d3a6a',g2:'#e0903b'},
+    {c:'VIN',n:'Vinewood Hills',city:'Vinewood Hills',x:51.2,y:60.8,d:'Villas, panoramas et soirées sur les collines.',g1:'#3b1a5a',g2:'#f0a06a'},
+    {c:'CAS',n:'Diamond Casino & Resort',city:'Diamond Casino',x:57.9,y:66.3,d:'Arrivée sur le tapis rouge, voiturier inclus.',g1:'#4a0f2a',g2:'#e7b64a'},
+    {c:'DPR',n:'Del Perro Pier',city:'Del Perro',x:25.3,y:76.9,d:'Jetée, plages et restaurants face au Pacifique.',g1:'#0f4a6a',g2:'#f2c27a'},
+    {c:'MRP',n:'Mirror Park',city:'Mirror Park',x:59.4,y:72.1,d:'Quartier branché, cafés et lac au coucher du soleil.',g1:'#2f5a3f',g2:'#e6c86a'},
+    {c:'SSA',n:'Sandy Shores',city:'Sandy Shores',x:68.8,y:35.8,d:'Désert, motels et couchers de soleil sur l\'Alamo Sea.',g1:'#7a3a14',g2:'#f2b25c'},
+    {c:'PLB',n:'Paleto Bay',city:'Paleto Bay',x:45.3,y:15.0,d:'Côte nord, forêts du Chiliad et ambiance de bord de mer.',g1:'#173f4f',g2:'#7fc0c9'},
+    {c:'GRP',n:'Grapeseed',city:'Grapeseed',x:76.5,y:27.5,d:'Campagne, fermes et routes tranquilles du nord-est.',g1:'#3f5a1f',g2:'#d9c46a'},
+    {c:'CHM',n:'Chumash',city:'Chumash',x:10.8,y:57.5,d:'Plage, pier et bars face au Pacifique.',g1:'#0f5a6a',g2:'#f2d27a'},
+    {c:'PRT',n:'Port de Los Santos',city:'Port de Los Santos',x:57.1,y:90.8,d:'Docks, conteneurs et arrivées par la mer.',g1:'#2a3340',g2:'#c98a4a'}],
   fleet:[
-    {n:'Onyx Berline',m:'Schafter V12',role:'Berline Business',seats:'3 passagers · cuir, eau, Wi-Fi',range:'Ville et proche banlieue',s:92,cap:3,maxD:45,classes:[0]},
-    {n:'Onyx Executive',m:'Cognoscenti',role:'Berline Executive',seats:'3 passagers · sièges massants, mini-bar',range:'Ville et proche banlieue',s:92,cap:3,maxD:45,classes:[1]},
+    {n:'Onyx Berline',m:'Schafter V12',role:'Berline Business',seats:'3 passagers · cuir, eau, Wi-Fi',range:'Ville et proche banlieue',s:92,cap:3,maxD:5.5,classes:[0]},
+    {n:'Onyx Executive',m:'Cognoscenti',role:'Berline Executive',seats:'3 passagers · sièges massants, mini-bar',range:'Ville et proche banlieue',s:92,cap:3,maxD:5.5,classes:[1]},
     {n:'Onyx SUV',m:'Baller LE LWB',role:'SUV longue distance',seats:'4 passagers · vitres teintées',range:'Toute la région',s:90,cap:4,maxD:999,classes:[0,1]},
-    {n:'Onyx Limousine',m:'Stretch',role:'Limousine Prestige',seats:'6 passagers · salon, bar, champagne',range:'Ville et proche banlieue',s:110,cap:6,maxD:45,classes:[2]},
+    {n:'Onyx Limousine',m:'Stretch',role:'Limousine Prestige',seats:'6 passagers · salon, bar, champagne',range:'Ville et proche banlieue',s:110,cap:6,maxD:5.5,classes:[2]},
     {n:'Onyx Hélico',m:'Swift Deluxe',role:'Hélicoptère privé',seats:'4 passagers · transferts rapides',range:'Toute la région',s:80,cap:4,maxD:999,classes:[2]}],
   cabins:[
     {n:'Business',mult:1,rate:1,desc:'Berline ou SUV, chauffeur en tenue',perks:['Berline ou SUV avec chauffeur en tenue','Eau et Wi-Fi à bord','Ponctualité garantie']},
@@ -595,6 +609,12 @@ if(!S||!Array.isArray(S.bookings))S={bookings:[],members:[],apps:[],crew:[],flig
 if(!S.ov)S.ov={};
 if(!S.cfg)S.cfg=clone(DEF);
 Object.keys(DEF).forEach(function(k){if(S.cfg[k]==null)S.cfg[k]=clone(DEF[k])});
+if((S.mapv||0)<2){
+  S.mapv=2;S.cfg.pricing=clone(DEF.pricing);
+  DEF.airports.forEach(function(d){var f=S.cfg.airports.filter(function(a){return a.c===d.c})[0];if(f){f.x=d.x;f.y=d.y}else S.cfg.airports.push(clone(d))});
+  S.cfg.fleet.forEach(function(f){if(f.maxD===45)f.maxD=5.5});
+}
+if(S.cfg.pricing.road==null)S.cfg.pricing.road=1.3;
 (function(){var j=JSON.stringify(S.cfg);if(j.indexOf('Velours')>-1||j.indexOf('VELOURS')>-1)S.cfg=JSON.parse(j.replace(/VELOURS/g,'ONYX').replace(/Velours/g,'Onyx'))})();
 function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
 
@@ -614,7 +634,9 @@ function applyCfg(){
 }
 applyCfg();
 var ap=function(c){for(var i=0;i<AP.length;i++)if(AP[i].c===c)return AP[i];return {c:c,n:c,city:c,x:50,y:50,d:'',g1:'#333333',g2:'#777777'}};
-var dist=function(a,b){return Math.hypot(a.x-b.x,a.y-b.y)};
+var kmS=function(a,b){return Math.hypot((a.x-b.x)*85,(a.y-b.y)*120)/1000};
+var dist=function(a,b){return kmS(a,b)*((PR&&PR.road)||1.3)};
+var kmf=function(d){return (Math.round(d*10)/10).toString().replace('.',',')+' km'};
 var durOf=function(d){return Math.max(2,Math.round(PR.durBase+d*PR.durPerKm))};
 var capOf=function(n){for(var i=0;i<FLEET.length;i++)if(FLEET[i].n===n)return FLEET[i].cap;return 4};
 function drivers(){var l=S.crew.filter(function(c){return c.role===S.cfg.jobs[0].n&&c.st==='Actif'}).map(function(c){return c.name});return l.length?l:['Chauffeur Onyx']}
@@ -709,7 +731,7 @@ function renderCatalog(){
   $('#roles').innerHTML=S.cfg.jobs.map(function(j){return '<div><b>'+esc(j.n)+'</b><span>'+esc(j.d)+'</span></div>'}).join('');
   opts($('#j-role'),S.cfg.jobs.map(function(j){return '<option>'+esc(j.n)+'</option>'}).join(''),true);
   $('#tiles').innerHTML=[['lieux','Lieux',(AP.length-1)+' lieux desservis depuis le QG','Explorer'],['gammes','Gammes',CLS.join(', '),'Comparer'],['cercle','Cercle Onyx','Points, niveaux et récompenses','Ma carte'],['suivi','Suivi','Les courses en direct','Voir le suivi'],['recrutement','Recrutement',S.cfg.jobs.length+' postes ouverts','Postuler']].map(function(t){return '<a class="tl" href="#'+t[0]+'"><b>'+esc(t[1])+'</b><span>'+esc(t[2])+'</span><em>'+esc(t[3])+' →</em></a>'}).join('');
-  renderLoyalty();renderMine();
+  renderLoyalty();renderMine();drawMap();
 }
 
 /* Recherche et réservation */
@@ -723,7 +745,7 @@ function search(nav){
   var list=allOffers(f,t,date,cls,tm),nm=nowMin(),isT=date===today(),A=ap(f),B=ap(t),h='';
   curList=list;curPax=pax;
   $('#res-title').textContent=A.city+' vers '+B.city;
-  $('#res-sub').textContent=fdate(date)+' · dès '+hm(tm)+' · '+CLS[cls]+' · '+pax+' passager'+(pax>1?'s':'')+' · prix par course';
+  $('#res-sub').textContent=fdate(date)+' · dès '+hm(tm)+' · '+CLS[cls]+' · '+kmf(dist(A,B))+' · '+pax+' passager'+(pax>1?'s':'')+' · prix par course';
   list.forEach(function(x,i){
     var past=isT&&x.dep<nm,cap=capOf(x.ac),off=past||x.st==='cancelled'||x.taken,badge='',btn='';
     if(x.st==='cancelled')badge='<span class="pill late">Annulé</span>';else if(x.taken)badge='<span class="pill mute">Réservé</span>';else if(past)badge='<small class="hint">Passé</small>';else if(x.st==='delayed')badge='<span class="pill go">Retard +'+x.delay+' min</span>';
@@ -737,7 +759,7 @@ function openBook(x,pax){
   var A=ap(x.from),B=ap(x.to),m=me(),names='';
   for(var i=0;i<pax;i++)names+='<div class="field"><label for="pn'+i+'">Passager '+(i+1)+' · nom RP</label><input id="pn'+i+'" autocomplete="off"'+(i===0&&m?' value="'+esc(m.name)+'"':'')+'></div>';
   var est=Math.round(x.price*RATE[x.cls]*(1+(m?TIERS[tierIdx(m.tm)].bonus:0)));
-  openOv('<h3>Confirmer la course</h3><div class="sum"><b>'+esc(A.city)+' vers '+esc(B.city)+'</b><span>'+fdate(x.date)+' · prise en charge '+hm(x.dep+x.delay)+' · arrivée '+hm(x.arr+x.delay)+'</span><span>'+esc(CLS[x.cls])+' · '+esc(x.ac)+' · chauffeur '+esc(x.drv)+'</span></div><div class="names">'+names+'<div class="field"><label for="b-tel">Numéro de téléphone RP</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="555-0123" value="'+esc((m&&m.tel)||S.tel||'')+'"></div></div><div class="total"><span>Total</span><span>'+money(x.price)+'</span></div><p class="hint">'+(m?'Carte '+esc(m.id)+' : +'+num(est)+' points à la confirmation.':'Sans carte, tu perds '+num(est)+' points. Rejoins le Cercle avant de réserver.')+'</p><p class="hint">Paiement en dollars du jeu, aucun débit réel.</p><p class="err" id="err-b" role="alert"></p><button class="btn" id="ok" type="button" style="width:100%">Confirmer la réservation</button>');
+  openOv('<h3>Confirmer la course</h3><div class="sum"><b>'+esc(A.city)+' vers '+esc(B.city)+'</b><span>'+fdate(x.date)+' · prise en charge '+hm(x.dep+x.delay)+' · arrivée '+hm(x.arr+x.delay)+'</span><span>'+esc(CLS[x.cls])+' · '+esc(x.ac)+' · chauffeur '+esc(x.drv)+'</span><span>Distance '+kmf(dist(A,B))+' · '+x.dur+' min</span></div><div class="names">'+names+'<div class="field"><label for="b-tel">Numéro de téléphone RP</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="555-0123" value="'+esc((m&&m.tel)||S.tel||'')+'"></div></div><div class="total"><span>Total</span><span>'+money(x.price)+'</span></div><p class="hint">'+(m?'Carte '+esc(m.id)+' : +'+num(est)+' points à la confirmation.':'Sans carte, tu perds '+num(est)+' points. Rejoins le Cercle avant de réserver.')+'</p><p class="hint">Paiement en dollars du jeu, aucun débit réel.</p><p class="err" id="err-b" role="alert"></p><button class="btn" id="ok" type="button" style="width:100%">Confirmer la réservation</button>');
   $('#pn0').focus();
   $('#ok').onclick=function(){
     var ns=[];for(var i=0;i<pax;i++){var v=$('#pn'+i).value.trim();if(!v){$('#err-b').textContent='Renseigne le nom RP de chaque passager.';return}ns.push(v)}
@@ -885,17 +907,17 @@ function fillRc(){
 }
 function tabDe(){
   var rows=AP.map(function(a,i){var p='cfg.airports.'+i;return '<tr><td><b>'+esc(a.c)+'</b></td><td>'+inp(p+'.city',a.city,{label:'Nom du lieu'})+'</td><td>'+inp(p+'.n',a.n,{label:'Adresse'})+'</td><td style="min-width:240px">'+inp(p+'.d',a.d,{label:'Description'})+'</td><td style="width:80px">'+inp(p+'.x',a.x,{t:'num',label:'X'})+'</td><td style="width:80px">'+inp(p+'.y',a.y,{t:'num',label:'Y'})+'</td><td>'+inp(p+'.g1',col(a.g1,'#333333'),{type:'color',label:'Couleur 1'})+' '+inp(p+'.g2',col(a.g2,'#777777'),{type:'color',label:'Couleur 2'})+'</td><td><div class="acts">'+(a.c===HUB?'<span class="pill ok">QG</span>':'<button class="btn sm ghost" data-act="sethub" data-c="'+esc(a.c)+'">Définir QG</button><button class="btn sm dark" data-act="delrow" data-l="airports" data-i="'+i+'">Supprimer</button>')+'</div></td></tr>'}).join('');
-  return '<h2>Lieux</h2><p class="hint">Chaque modification s\'enregistre toute seule et apparaît tout de suite côté clients. La distance entre deux lieux se calcule avec leurs positions X et Y (0 à 100) : elle fixe le prix, la durée et le véhicule.</p><form class="box mt" id="ef-airport"><h3>Ajouter un lieu</h3><div class="frm"><div class="field"><label for="na-c">Code (2 à 4 lettres)</label><input id="na-c" maxlength="4" required autocomplete="off" style="text-transform:uppercase"></div><div class="field"><label for="na-city">Nom du lieu</label><input id="na-city" required autocomplete="off"></div><button class="btn" type="submit">Ajouter</button></div><p class="err" id="err-a" role="alert"></p></form><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Code</th><th>Lieu</th><th>Adresse</th><th>Description</th><th>X</th><th>Y</th><th>Couleurs</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  return '<h2>Lieux</h2><p class="hint">Chaque modification s\'enregistre toute seule et apparaît tout de suite côté clients. La carte fait 8,5 km sur 12 km. X va de 0 (ouest) à 100 (est), Y de 0 (nord) à 100 (sud). La distance réelle entre deux lieux fixe le prix, la durée et le véhicule.</p><form class="box mt" id="ef-airport"><h3>Ajouter un lieu</h3><div class="frm"><div class="field"><label for="na-c">Code (2 à 4 lettres)</label><input id="na-c" maxlength="4" required autocomplete="off" style="text-transform:uppercase"></div><div class="field"><label for="na-city">Nom du lieu</label><input id="na-city" required autocomplete="off"></div><button class="btn" type="submit">Ajouter</button></div><p class="err" id="err-a" role="alert"></p></form><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Code</th><th>Lieu</th><th>Adresse</th><th>Description</th><th>X</th><th>Y</th><th>Couleurs</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
 }
 function tabFt(){
   var rows=FLEET.map(function(f,i){var p='cfg.fleet.'+i;return '<tr><td>'+inp(p+'.n',f.n,{label:'Nom'})+'</td><td style="width:120px">'+inp(p+'.m',f.m,{label:'Modèle'})+'</td><td>'+inp(p+'.role',f.role,{label:'Rôle'})+'</td><td style="min-width:220px">'+inp(p+'.seats',f.seats,{label:'À bord'})+'</td><td>'+inp(p+'.range',f.range,{label:'Zone'})+'</td><td style="width:90px">'+inp(p+'.cap',f.cap,{t:'num',min:1,label:'Passagers max'})+'</td><td style="width:90px">'+inp(p+'.maxD',f.maxD,{t:'num',min:1,label:'Distance max'})+'</td><td style="width:80px">'+inp(p+'.s',f.s,{t:'num',min:20,label:'Taille'})+'</td><td><div class="acts">'+CLS.map(function(c,k){return '<label class="chk"><input type="checkbox" data-fc="'+i+':'+k+'"'+((f.classes||[]).indexOf(k)>-1?' checked':'')+'>'+esc(c.slice(0,5))+'</label>'}).join('')+'</div></td><td><button class="btn sm dark" data-act="delrow" data-l="fleet" data-i="'+i+'">Supprimer</button></td></tr>'}).join('');
-  return '<h2>Véhicules</h2><p class="hint">Pour chaque course, le site choisit le plus petit véhicule dont la distance max couvre le trajet et qui propose la gamme demandée. Les cases cochées sont les gammes proposées.</p><p class="mt"><button class="btn" data-act="addrow" data-l="fleet">Ajouter un véhicule</button></p><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Modèle</th><th>Rôle</th><th>À bord</th><th>Zone</th><th>Passagers</th><th>Dist. max</th><th>Icône</th><th>Gammes</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
+  return '<h2>Véhicules</h2><p class="hint">Pour chaque course, le site choisit le plus petit véhicule dont la distance max couvre le trajet et qui propose la gamme demandée. Les cases cochées sont les gammes proposées.</p><p class="mt"><button class="btn" data-act="addrow" data-l="fleet">Ajouter un véhicule</button></p><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Modèle</th><th>Rôle</th><th>À bord</th><th>Zone</th><th>Passagers</th><th>Dist. max (km)</th><th>Icône</th><th>Gammes</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
 }
 function tabCb(){
   var P='cfg.pricing';
   var cabs=CABS.map(function(c,i){var p='cfg.cabins.'+i;return '<tr><td>'+inp(p+'.n',c.n,{label:'Nom'})+'</td><td style="width:100px">'+inp(p+'.mult',c.mult,{t:'num',step:.1,min:.1,label:'Multiplicateur'})+'</td><td style="width:100px">'+inp(p+'.rate',c.rate,{t:'num',step:.5,min:.5,label:'Points par $'})+'</td><td>'+inp(p+'.desc',c.desc,{label:'Description'})+'</td><td style="min-width:300px">'+inp(p+'.perks',c.perks,{t:'list',label:'Avantages'})+'</td></tr>'}).join('');
   var o2=AP.filter(function(a){return a.c!==HUB})[0],sample=o2?gen(HUB,o2.c,today(),0,9*60)[0]:null;
-  return '<h2>Gammes et tarifs</h2><p class="hint">Prix d\'une course = (base + distance × prix par unité) × multiplicateur de gamme, avec une variation de ±6 % selon le chauffeur.</p><div class="box mt"><h3>Tarification et durée</h3><div class="frm"><div class="field"><label>Prix de base ($)</label>'+inp(P+'.base',PR.base,{t:'num',min:0,label:'Prix de base'})+'</div><div class="field"><label>Prix par unité de distance ($)</label>'+inp(P+'.perKm',PR.perKm,{t:'num',step:.5,min:0,label:'Prix par unité'})+'</div><div class="field"><label>Durée de base (min)</label>'+inp(P+'.durBase',PR.durBase,{t:'num',min:1,label:'Durée de base'})+'</div><div class="field"><label>Minutes par unité de distance</label>'+inp(P+'.durPerKm',PR.durPerKm,{t:'num',step:.05,min:0,label:'Minutes par unité'})+'</div></div>'+(sample?'<p class="hint mt">Exemple : '+esc(ap(sample.from).city)+' → '+esc(ap(sample.to).city)+' en '+esc(CLS[0])+' ≈ '+money(sample.price)+' pour '+sample.dur+' min (valeur au chargement de la page).</p>':'')+'</div><div class="box mt"><h3>Créneaux proposés</h3><div class="field"><label>Minutes après l\'heure demandée, séparées par des virgules</label>'+inp('cfg.offsets',S.cfg.offsets,{t:'list',label:'Créneaux'})+'</div><p class="hint mt">Chaque créneau est un chauffeur proposé au client.</p></div><div class="box mt"><h3>Gammes</h3><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Multiplicateur</th><th>Points par $</th><th>Description</th><th>Avantages (séparés par des virgules)</th></tr></thead><tbody>'+cabs+'</tbody></table></div></div>';
+  return '<h2>Gammes et tarifs</h2><p class="hint">Prix d\'une course = (base + distance en km × prix par km) × multiplicateur de gamme, avec une variation de ±6 % selon le chauffeur.</p><div class="box mt"><h3>Tarification et durée</h3><div class="frm"><div class="field"><label>Prix de base ($)</label>'+inp(P+'.base',PR.base,{t:'num',min:0,label:'Prix de base'})+'</div><div class="field"><label>Prix par km ($)</label>'+inp(P+'.perKm',PR.perKm,{t:'num',step:.5,min:0,label:'Prix par unité'})+'</div><div class="field"><label>Durée de base (min)</label>'+inp(P+'.durBase',PR.durBase,{t:'num',min:1,label:'Durée de base'})+'</div><div class="field"><label>Minutes par km</label>'+inp(P+'.durPerKm',PR.durPerKm,{t:'num',step:.05,min:0,label:'Minutes par km'})+'</div><div class="field"><label>Coefficient de route (×)</label>'+inp(P+'.road',PR.road||1.3,{t:'num',step:.05,min:1,label:'Coefficient de route'})+'</div></div><p class="hint" style="margin-top:8px">Le coefficient transforme la distance à vol d\'oiseau en distance par la route (1,3 par défaut).</p>'+(sample?'<p class="hint mt">Exemple : '+esc(ap(sample.from).city)+' → '+esc(ap(sample.to).city)+' en '+esc(CLS[0])+' ≈ '+money(sample.price)+' pour '+sample.dur+' min (valeur au chargement de la page).</p>':'')+'</div><div class="box mt"><h3>Créneaux proposés</h3><div class="field"><label>Minutes après l\'heure demandée, séparées par des virgules</label>'+inp('cfg.offsets',S.cfg.offsets,{t:'list',label:'Créneaux'})+'</div><p class="hint mt">Chaque créneau est un chauffeur proposé au client.</p></div><div class="box mt"><h3>Gammes</h3><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Multiplicateur</th><th>Points par $</th><th>Description</th><th>Avantages (séparés par des virgules)</th></tr></thead><tbody>'+cabs+'</tbody></table></div></div>';
 }
 function tabFd(){
   var tiers=S.cfg.tiers.map(function(t,i){var p='cfg.tiers.'+i;return '<tr><td>'+inp(p+'.n',t.n,{label:'Nom'})+'</td><td style="width:110px">'+inp(p+'.min',t.min,{t:'num',min:0,step:500,label:'Points de statut requis'})+'</td><td style="width:90px">'+inp(p+'.bonus',t.bonus,{t:'pct',min:0,label:'Bonus en pourcent'})+'</td><td>'+inp(p+'.c1',col(t.c1,'#333333'),{type:'color',label:'Couleur 1'})+' '+inp(p+'.c2',col(t.c2,'#999999'),{type:'color',label:'Couleur 2'})+'</td><td style="min-width:320px">'+inp(p+'.perks',t.perks,{t:'list',label:'Avantages'})+'</td></tr>'}).join('');
@@ -941,7 +963,7 @@ function seed(){
 if(!S.seeded)seed();
 
 /* Actions */
-var TPL={fleet:function(){return {n:'Nouveau véhicule',m:'Modèle',role:'Berline',seats:'3 passagers',range:'Ville',s:80,cap:3,maxD:45,classes:[0,1,2]}},rewards:function(){return {id:'r'+Date.now(),n:'Nouvelle récompense',c:1000}},jobs:function(){return {n:'Nouveau poste',d:'Description du poste.'}}};
+var TPL={fleet:function(){return {n:'Nouveau véhicule',m:'Modèle',role:'Berline',seats:'3 passagers',range:'Ville',s:80,cap:3,maxD:5.5,classes:[0,1,2]}},rewards:function(){return {id:'r'+Date.now(),n:'Nouvelle récompense',c:1000}},jobs:function(){return {n:'Nouveau poste',d:'Description du poste.'}}};
 var act={
   close:function(){closeOv()},
   flip:function(b){b.style.setProperty('--tx','0deg');b.style.setProperty('--ty','0deg');b.classList.toggle('flip')},
@@ -1199,6 +1221,41 @@ document.addEventListener('submit',function(e){
 act.elock=function(){eSet(false);route()};
 act.echg=function(){var a=$('#e-new1').value,b=$('#e-new2').value,er=$('#err-ec');if(a.length<4){er.textContent='4 caractères minimum.';return}if(a!==b){er.textContent='Les deux codes sont différents.';return}S.ecode=hcode(a);save();toast('Code entreprise changé.');$('#e-new1').value='';$('#e-new2').value='';er.textContent=''};
 act.newcode=function(b){var c=S.crew.filter(function(x){return x.id===b.dataset.id})[0];if(c){c.code=String(1000+Math.floor(Math.random()*9000));save();if(S.driver===c.name){S.driver=null;save()}refresh()}};
+
+/* ===== Carte de San Andreas ===== */
+var mapSel=[];
+function mpx(a){return [a.x*8.5,a.y*12]}
+function drawMap(){
+  var el=$('#mapsvg');if(!el)return;
+  var land='36,3 52,1 60,6 70,12 78,20 86,28 88,40 84,50 80,58 74,63 70,72 67,82 63,90 57,95 49,97 41,96 34,93 28,89 24,84 20,76 15,68 10,62 7,57 7,47 13,38 19,28 27,19 31,10';
+  var P=function(l){return l.split(' ').map(function(q){var a=q.split(',');return (a[0]*8.5)+','+(a[1]*12)}).join(' ')};
+  var g='<defs><pattern id="mg" width="85" height="120" patternUnits="userSpaceOnUse"><path d="M85 0H0V120" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/></pattern></defs><rect width="850" height="1200" fill="url(#mg)"/>';
+  g+='<polygon points="'+P(land)+'" fill="#2d4a35" stroke="#8fb596" stroke-width="3" stroke-linejoin="round"/>';
+  g+='<polygon points="'+P('34,63 47,60 56,60 62,64 66,74 64,82 56,88 46,86 38,78 34,70')+'" fill="#3a5a40" opacity=".9"/>';
+  g+='<ellipse cx="'+(68*8.5)+'" cy="'+(39*12)+'" rx="52" ry="40" fill="#16324a" stroke="#8fb596" stroke-width="2"/><text x="'+(68*8.5)+'" y="'+(39*12+70)+'" text-anchor="middle" font-size="19" fill="#8fb4d0" font-family="sans-serif">Alamo Sea</text>';
+  g+='<path d="M'+P('30,92 25,77 16,64 12,44 24,28 38,19 45,15').replace(/ /g,' L')+'" fill="none" stroke="#e8d9a8" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 0"/>';
+  g+='<path d="M'+P('47,73 52,66 60,60 66,48 69,36 76,28').replace(/ /g,' L')+'" fill="none" stroke="#e8d9a8" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  g+='<text x="'+(50*8.5)+'" y="'+(9*12)+'" text-anchor="middle" font-size="22" letter-spacing="6" fill="#bcd3bf" font-family="sans-serif" opacity=".8">COMTÉ DE BLAINE</text><text x="'+(46*8.5)+'" y="'+(80*12)+'" text-anchor="middle" font-size="22" letter-spacing="6" fill="#bcd3bf" font-family="sans-serif" opacity=".8">LOS SANTOS</text>';
+  g+='<text x="60" y="1090" font-size="20" fill="#9fb8cc" font-family="sans-serif">Pacifique</text>';
+  g+='<g transform="translate(40,70)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M0 0v-26M-8-14L0-30L8-14" stroke-width="3"/></g><text x="30" y="92" fill="#fff" fill-opacity=".7" font-size="18" font-family="sans-serif">N</text>';
+  g+='<g transform="translate(40,1150)" stroke="#fff" stroke-opacity=".8"><path d="M0 0h85" stroke-width="3"/><path d="M0-6v12M85-6v12" stroke-width="3"/></g><text x="130" y="1157" fill="#fff" fill-opacity=".8" font-size="19" font-family="sans-serif">1 km</text>';
+  if(mapSel.length===2){var a=mpx(ap(mapSel[0])),b=mpx(ap(mapSel[1]));g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#f4d58a" stroke-width="7" stroke-dasharray="16 11" stroke-linecap="round"/>'}
+  AP.forEach(function(a){var m=mpx(a),sel=mapSel.indexOf(a.c),hub=a.c===HUB,left=a.x>68;
+    g+='<g class="mk" data-act="mapPick" data-c="'+esc(a.c)+'" role="button" tabindex="0" aria-label="'+esc(a.city)+'"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="30" fill="transparent"/><circle class="d" cx="'+m[0]+'" cy="'+m[1]+'" r="'+(sel>-1?17:13)+'" fill="'+(sel===0?'#5ad19a':sel===1?'#f4d58a':hub?'#d9b46a':'#fff')+'" stroke="#0d2233" stroke-width="5"/>'+(sel>-1?'<text x="'+m[0]+'" y="'+(m[1]+9)+'" text-anchor="middle" style="font-size:22px;fill:#0d2233;stroke:none">'+(sel+1)+'</text>':'')+'<text x="'+(left?m[0]-26:m[0]+26)+'" y="'+(m[1]+9)+'" text-anchor="'+(left?'end':'start')+'">'+esc(a.city)+'</text></g>';
+  });
+  el.innerHTML=g;
+  var info=$('#mapinfo');
+  if(mapSel.length<2){
+    info.innerHTML='<h3>Calcule ton trajet</h3><p class="hint">Touche un premier lieu pour le départ, puis un second pour l\'arrivée. Le prix se calcule avec la distance réelle de la carte.</p>'+(mapSel.length?'<div class="row"><span>Départ</span><b>'+esc(ap(mapSel[0]).city)+'</b></div>':'');
+  }else{
+    var A=ap(mapSel[0]),B=ap(mapSel[1]),d=dist(A,B),base=PR.base+d*PR.perKm;
+    info.innerHTML='<h3>'+esc(A.city)+' → '+esc(B.city)+'</h3><p class="hint">Distance à vol d\'oiseau '+kmf(kmS(A,B))+'.</p><div class="row"><span>Par la route</span><b>'+kmf(d)+'</b></div><div class="row"><span>Durée estimée</span><b>'+durOf(d)+' min</b></div>'+CABS.map(function(c,i){return '<div class="row"><span>'+esc(c.n)+' · '+esc(acFor(d,i).n)+'</span><b>'+money(Math.round(base*MULT[i]/5)*5)+'</b></div>'}).join('')+'<button class="btn" style="width:100%;margin-top:14px" data-act="mapBook">Réserver ce trajet</button><button class="btn ghost" style="width:100%;margin-top:8px" data-act="mapReset">Nouveau trajet</button>';
+  }
+}
+act.mapPick=function(b){var c=b.dataset.c;if(mapSel.length>=2)mapSel=[];if(mapSel.indexOf(c)>-1)return;mapSel.push(c);drawMap()};
+act.mapReset=function(){mapSel=[];drawMap()};
+act.mapBook=function(){if(mapSel.length<2)return;$('#from').value=mapSel[0];$('#to').value=mapSel[1];go('accueil');toast('Trajet prérempli. Choisis la date et l\'heure.')};
+document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mk')){e.preventDefault();act.mapPick(e.target)}});
 seedRates();
 
 /* Routage par hash : une page à la fois */
