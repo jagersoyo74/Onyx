@@ -64,7 +64,7 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 <header class="top"><div class="wrap">
   <a class="brand" href="#accueil" aria-label="Accueil"><b data-brand="name">ONYX</b><small data-brand="tag">PRIVATE CHAUFFEUR</small></a>
   <div class="seg" role="navigation" aria-label="Espaces"><a href="#accueil" id="sw-c" aria-current="true">Clients</a><a href="#chauffeur" id="sw-d" aria-current="false">Chauffeur</a><a href="#entreprise" id="sw-e" aria-current="false">Entreprise</a></div>
-  <nav id="nav-c" aria-label="Pages clients"><a href="#accueil" data-pg="accueil">Réserver</a><a href="#lieux" data-pg="lieux">Lieux</a><a href="#suivi" data-pg="suivi">Suivi</a><a href="#gammes" data-pg="gammes">Gammes</a><a href="#vehicules" data-pg="vehicules">Véhicules</a><a href="#cercle" data-pg="cercle">Cercle</a><a href="#mes-courses" data-pg="mes-courses">Mes courses</a><a href="#recrutement" data-pg="recrutement">Recrutement</a></nav>
+  <nav id="nav-c" aria-label="Pages clients"><a href="#accueil" data-pg="accueil">Réserver</a><a href="#lieux" data-pg="lieux">Lieux</a><a href="#chauffeurs" data-pg="chauffeurs">Chauffeurs</a><a href="#suivi" data-pg="suivi">Suivi</a><a href="#gammes" data-pg="gammes">Gammes</a><a href="#vehicules" data-pg="vehicules">Véhicules</a><a href="#cercle" data-pg="cercle">Cercle</a><a href="#mes-courses" data-pg="mes-courses">Mes courses</a><a href="#recrutement" data-pg="recrutement">Recrutement</a></nav>
   <a class="chip-m" id="chip" href="#cercle" aria-label="Cercle Onyx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.500 14.500h4"/></svg><span id="chip-t">Rejoindre le Cercle</span></a>
   <button class="menu-b" id="menu" type="button" aria-expanded="false">Menu</button>
 </div></header>
@@ -108,8 +108,8 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
       <p class="lead" data-brand="lead"></p>
       <div class="book">
         <form id="f-search" class="grid">
-          <div class="field f-from"><label for="from">Prise en charge</label><select id="from"></select></div>
-          <div class="field f-to"><label for="to">Destination</label><select id="to"></select></div>
+          <div class="field f-from"><label for="from">Prise en charge</label><select id="from"></select><button type="button" class="pickb" data-act="pick" data-w="from">📍 Choisir le point exact sur la carte</button></div>
+          <div class="field f-to"><label for="to">Destination</label><select id="to"></select><button type="button" class="pickb" data-act="pick" data-w="to">📍 Choisir le point exact sur la carte</button></div>
           <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
           <div class="field"><label for="time">Heure</label><input id="time" type="time"></div>
           <div class="field f-2"><label for="pax">Passagers</label><select id="pax"></select></div>
@@ -173,6 +173,11 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 .board td.h{font-family:var(--fd);font-weight:700;font-size:18px}
 .board .pill.ok{background:#173a26;color:#7ee2a3}.board .pill.go{background:#4a3a10;color:#ffd770}.board .pill.late{background:#4a1520;color:#ff8a9e}.board .pill.chk{background:#1f2c46;color:#9cc2ff}.board .pill.mute{background:#272219;color:#b9ac96}
 </style>
+<section class="page" id="pg-chauffeurs">
+  <div class="pg-h"><div class="wrap"><span class="eyebrow">Notre équipe</span><h1>Nos chauffeurs</h1><p>Découvre chaque chauffeur, ses notes et son tarif. Certains peuvent être mis à ta disposition pour la durée de ton choix.</p></div></div>
+  <div class="wrap sec"><div class="fcs" id="crewcards"></div></div>
+</section>
+
 <section class="page" id="pg-suivi">
   <div class="pg-h"><div class="wrap"><span class="eyebrow" id="dep-eb">En direct</span><h1>Suivi des courses</h1><p>Tes courses en cours et à venir, mises à jour avec l'heure de ton appareil. Tu ne vois que les tiennes. Un retard ou une annulation décidé côté entreprise apparaît ici.</p></div></div>
   <div class="wrap sec"><div class="board">
@@ -400,6 +405,7 @@ footer .brand{color:var(--gold)}footer .brand small{color:#b9ac96}
 <nav class="tabbar tabbar-d" id="tabbar-d" aria-label="Navigation chauffeur">
   <a href="#chauffeur" data-pg="chauffeur"><svg class="f" viewBox="0 0 24 24"><use href="#car"/></svg><span>Courses</span></a>
   <a href="#d-stats" data-pg="d-stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Mes stats</span></a>
+  <a href="#d-profil" data-pg="d-profil"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.6-2 2-3 3.500-3s2.900 1 3.500 3M14.500 9.500h4M14.500 13h4"/></svg><span>Ma fiche</span></a>
   <a href="#accueil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Clients</span></a>
 </nav>
 <nav class="tabbar" id="tabbar" aria-label="Navigation rapide">
@@ -449,6 +455,20 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .mk{cursor:pointer}.mk circle{transition:r .15s}.mk:hover circle.d{r:17}
 .mk text{font-family:var(--ff);font-weight:800;paint-order:stroke;stroke:#0d2233;stroke-width:5px;fill:#fff;font-size:25px;pointer-events:none}
 @media (max-width:820px){.mapbox{grid-template-columns:1fr}#mapinfo{position:static}#mapsvg{max-height:none}}
+.fcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.fc{background:#fff;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 14px rgba(40,30,10,.06)}
+.fc .hd2{display:flex;gap:14px;align-items:center}
+.fc .av{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--fd);font-weight:700;font-size:21px;color:#fff;background:linear-gradient(135deg,#1a1710,#8f6a1d)}
+.fc h3{margin:0;font-family:var(--fd);font-size:19px}
+.fc .sub2{font-size:13px;color:var(--muted)}
+.fc .bio{font-size:14px;line-height:1.5;margin:0}
+.fc .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fc .chips span{background:#f4efe6;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;color:#5b4a22}
+.fc .ft2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #f0ece4}
+.fc .ft2 b{font-family:var(--fd);font-size:20px}.fc .ft2 small{color:var(--muted);font-size:12px;font-weight:700}
+.fc .off{color:var(--muted);font-size:13px;font-weight:700}
+.pickb{border:0;background:none;color:var(--red);font-weight:800;font-size:13px;text-align:left;padding:4px 0;cursor:pointer}
+#pickmap{width:100%;height:auto;max-height:58vh;background:#16324a;border-radius:16px;display:block;touch-action:manipulation;cursor:crosshair}
 /* Espace chauffeur */
 .dwrap{padding-top:26px;padding-bottom:60px;max-width:900px}
 .dh{background:linear-gradient(135deg,#0d0d10,#2c2415);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -472,7 +492,7 @@ input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and
 .rate-in button{border:0;background:none;font-size:38px;line-height:1;color:#d8d2c8;cursor:pointer;padding:2px 4px;-webkit-tap-highlight-color:transparent}
 .rate-in button.on{color:#c9962b}
 .tabbar-d{display:none}
-@media (max-width:820px){body[data-space=d] .tabbar-d{display:grid;grid-template-columns:repeat(3,1fr)}body[data-space=d]{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.dtabs{display:none}}
+@media (max-width:820px){body[data-space=d] .tabbar-d{display:grid;grid-template-columns:repeat(4,1fr)}body[data-space=d]{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.dtabs{display:none}}
 </style>
 <style>
 /* Adaptation téléphone, tablette et ordinateur */
@@ -633,7 +653,7 @@ function applyCfg(){
   if(!OFFS.length)OFFS=[0];
 }
 applyCfg();
-var ap=function(c){for(var i=0;i<AP.length;i++)if(AP[i].c===c)return AP[i];return {c:c,n:c,city:c,x:50,y:50,d:'',g1:'#333333',g2:'#777777'}};
+var ap=function(c){if(c&&c.charAt(0)==='@'){var q=c.slice(1).split(','),x=+q[0],y=+q[1],nr=null,nd=1e9;for(var k=0;k<AP.length;k++){var dd=kmS({x:x,y:y},AP[k]);if(dd<nd){nd=dd;nr=AP[k]}}var lb=(S.pts&&S.pts[c])||('Près de '+(nr?nr.city:'la carte'));return {c:c,n:lb,city:lb,x:x,y:y,d:'',g1:'#333333',g2:'#777777',custom:true,near:nr}}for(var i=0;i<AP.length;i++)if(AP[i].c===c)return AP[i];return {c:c,n:c,city:c,x:50,y:50,d:'',g1:'#333333',g2:'#777777'}};
 var kmS=function(a,b){return Math.hypot((a.x-b.x)*85,(a.y-b.y)*120)/1000};
 var dist=function(a,b){return kmS(a,b)*((PR&&PR.road)||1.3)};
 var kmf=function(d){return (Math.round(d*10)/10).toString().replace('.',',')+' km'};
@@ -713,7 +733,7 @@ function renderBrand(){
   $('#ft-disc').textContent=b.discord?'Discord : '+b.discord:'Discord : à renseigner';
   $('#dep-eb').textContent='En direct · QG '+ap(HUB).city;
 }
-function opts(sel,html,keep){var v=sel.value;sel.innerHTML=html;if(keep&&v&&$$('option',sel).some(function(o){return o.value===v}))sel.value=v}
+function opts(sel,html,keep){var v=sel.value;sel.innerHTML=html;if(keep&&v&&v.charAt(0)==='@'){sel.insertAdjacentHTML('afterbegin','<option value="'+esc(v)+'">📍 '+esc(ap(v).city)+'</option>');sel.value=v;return}if(keep&&v&&$$('option',sel).some(function(o){return o.value===v}))sel.value=v}
 function renderCatalog(){
   var ao=AP.map(function(a){return '<option value="'+esc(a.c)+'">'+esc(a.city)+'</option>'}).join('');
   var fromS=$('#from'),toS=$('#to'),first=!fromS.options.length;
@@ -778,7 +798,7 @@ function passText(b){var A=ap(b.from),B=ap(b.to);return S.cfg.brand.name+' '+S.c
 function showPass(b,fresh){
   var o=S.ov[b.key],warn=o&&o.s==='cancelled'?'<p class="err">Cette course a été annulée par la compagnie.</p>':o&&o.s==='delayed'?'<p class="err" style="color:var(--warn)">Course retardée de '+o.delay+' minutes.</p>':'';
   openOv((fresh?'<h3>Réservation confirmée</h3><p class="hint">'+(b.mid?'+'+num(b.miles)+' points ajoutés à ta carte. ':'')+'Garde ta référence.</p>':'<h3>Réservation</h3>')+warn+
-  '<div class="pass"><div class="hd"><span>BON DE COURSE</span><span>'+esc((CLS[b.cls]||'').toUpperCase())+'</span></div><div class="bd"><div class="big"><span>'+esc(ap(b.from).city)+'</span><svg><use href="#car"/></svg><span>'+esc(ap(b.to).city)+'</span></div><div style="grid-column:span 2"><small>Passagers</small><b>'+esc(b.pax.join(', '))+'</b></div>'+(b.tel?'<div style="grid-column:span 2"><small>Téléphone</small><b>'+esc(b.tel)+'</b></div>':'')+'<div><small>Date</small><b>'+esc(b.date)+'</b></div><div><small>Course</small><b>'+esc(b.no)+'</b></div><div><small>Prise en charge</small><b>'+hm(b.dep)+'</b></div><div><small>Arrivée prévue</small><b>'+hm(b.arr)+'</b></div><div><small>Chauffeur</small><b>'+esc(b.drv)+'</b></div><div><small>Véhicule · plaque</small><b>'+esc(b.ac)+' · '+esc(b.plate)+'</b></div><div><small>Référence</small><b>'+esc(b.ref)+'</b></div><div><small>Statut</small><b>'+esc(b.st)+'</b></div>'+(b.mid?'<div style="grid-column:span 2"><small>Carte du Cercle</small><b>'+esc(b.mid)+'</b></div>':'')+'</div><div class="bars" aria-hidden="true"></div></div>'+
+  '<div class="pass"><div class="hd"><span>BON DE COURSE</span><span>'+esc((CLS[b.cls]||'').toUpperCase())+'</span></div><div class="bd"><div class="big"><span>'+esc(ap(b.from).city)+'</span><svg><use href="#car"/></svg><span>'+esc(ap(b.to).city)+'</span></div><div style="grid-column:span 2"><small>Passagers</small><b>'+esc(b.pax.join(', '))+'</b></div>'+(b.tel?'<div style="grid-column:span 2"><small>Téléphone</small><b>'+esc(b.tel)+'</b></div>':'')+(b.note?'<div style="grid-column:span 2"><small>Précision</small><b>'+esc(b.note)+'</b></div>':'')+'<div><small>Date</small><b>'+esc(b.date)+'</b></div><div><small>Course</small><b>'+(b.kind==='dispo'?'Mise à disposition · '+b.hours+' h':esc(b.no))+'</b></div><div><small>Prise en charge</small><b>'+hm(b.dep)+'</b></div><div><small>'+(b.kind==='dispo'?'Fin prévue':'Arrivée prévue')+'</small><b>'+hm(b.arr%1440)+'</b></div><div><small>Chauffeur</small><b>'+esc(b.drv)+'</b></div><div><small>Véhicule · plaque</small><b>'+esc(b.ac)+' · '+esc(b.plate)+'</b></div><div><small>Référence</small><b>'+esc(b.ref)+'</b></div><div><small>Statut</small><b>'+esc(b.st)+'</b></div>'+(b.mid?'<div style="grid-column:span 2"><small>Carte du Cercle</small><b>'+esc(b.mid)+'</b></div>':'')+'</div><div class="bars" aria-hidden="true"></div></div>'+
   reviewBlock(b)+'<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" type="button" data-act="cpbk" data-r="'+esc(b.ref)+'">Copier le bon</button>'+(b.st==='annulé'?'':'<button class="btn ghost" type="button" data-act="cxbk" data-r="'+esc(b.ref)+'">Annuler la réservation</button>')+'</div>');
 }
 var bk=function(r){for(var i=0;i<S.bookings.length;i++)if(S.bookings[i].ref===r)return S.bookings[i]};
@@ -1071,7 +1091,7 @@ document.addEventListener('submit',function(e){
 function stars(n,big){var h='<span class="stars" aria-label="'+n+' sur 5">';for(var i=1;i<=5;i++)h+='<i'+(i<=Math.round(n)?' class="on"':'')+'>★</i>';return h+'</span>'}
 function avg(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
 function f1(n){return (Math.round(n*10)/10).toString().replace('.',',')}
-function isPool(b){var o=S.ov[b.key];return !b.demo&&b.acc===false&&b.st==='confirmé'&&!(o&&o.s==='cancelled')}
+function isPool(b){var o=S.ov[b.key];return !b.demo&&b.acc===false&&b.st==='confirmé'&&(!b.only||b.only===S.driver)&&!(o&&o.s==='cancelled')}
 function drvStats(name){
   var all=S.bookings.filter(function(b){return b.drv===name&&b.acc!==false&&b.st!=='annulé'});
   var done=all.filter(function(b){return b.st==='terminée'}),rated=done.filter(function(b){return b.rate});
@@ -1082,7 +1102,7 @@ function drvStats(name){
 function rideCard(b,mode){
   var o=S.ov[b.key],al=o&&o.s==='delayed'?'<span class="pill go">+'+o.delay+' min</span>':'',cx=o&&o.s==='cancelled';
   var meta='<span>📅 '+esc(b.date)+' · '+hm(b.dep+((o&&o.delay)||0))+'</span><span>'+esc(CLS[b.cls]||'')+'</span><span>'+esc(b.ac)+'</span><span>'+b.pax.length+' passager'+(b.pax.length>1?'s':'')+'</span><span>'+money(b.total)+'</span>';
-  var who='<div class="meta"><span>👤 '+esc(b.pax.join(', '))+'</span>'+(b.tel?'<span>☎ <a href="tel:'+esc(b.tel)+'">'+esc(b.tel)+'</a></span>':'')+'</div>';
+  var who='<div class="meta"><span>👤 '+esc(b.pax.join(', '))+'</span>'+(b.tel?'<span>☎ <a href="tel:'+esc(b.tel)+'">'+esc(b.tel)+'</a></span>':'')+(b.note?'<span>📍 '+esc(b.note)+'</span>':'')+'</div>';
   var ac='';
   if(mode==='pool')ac='<button class="btn" data-act="dtake" data-r="'+esc(b.ref)+'">Prendre la course</button>';
   else if(!cx){
@@ -1092,11 +1112,13 @@ function rideCard(b,mode){
   }
   var st=mode==='pool'?'<span class="pill go">À prendre</span>':cx?'<span class="pill late">Annulée</span>':'<span class="pill '+(b.st==='terminée'?'mute':b.st==='en cours'?'chk':b.st==='en approche'?'go':'ok')+'">'+esc(b.st)+'</span>';
   var rv=b.st==='terminée'?(b.rate?'<div>'+stars(b.rate)+(b.cmt?' <span class="hint">« '+esc(b.cmt)+' »</span>':'')+'</div>':'<div class="hint">Pas encore noté par le client.</div>'):'';
-  return '<div class="rc"><div class="top2"><div><div class="big2">'+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'</div><small class="hint">'+esc(b.ref)+'</small></div><div>'+st+' '+al+'</div></div><div class="meta">'+meta+'</div>'+who+rv+(ac?'<div class="acts2">'+ac+'</div>':'')+'</div>';
+  var ttl=b.kind==='dispo'?'À disposition · '+b.hours+' h · '+esc(ap(b.from).city):esc(ap(b.from).city)+' → '+esc(ap(b.to).city);
+  if(b.kind==='dispo')meta='<span>📅 '+esc(b.date)+' · '+hm(b.dep)+' à '+hm(b.arr%1440)+'</span><span>'+b.hours+' heure'+(b.hours>1?'s':'')+'</span><span>'+b.pax.length+' passager'+(b.pax.length>1?'s':'')+'</span><span>'+money(b.total)+'</span>';
+  return '<div class="rc"><div class="top2"><div><div class="big2">'+ttl+'</div><small class="hint">'+esc(b.ref)+'</small></div><div>'+st+' '+al+'</div></div><div class="meta">'+meta+'</div>'+who+rv+(ac?'<div class="acts2">'+ac+'</div>':'')+'</div>';
 }
 function dHead(me){
-  var cur=location.hash.slice(1)==='d-stats'?'d-stats':'chauffeur';
-  return '<div class="dh"><div><small>Espace chauffeur</small><h1>'+esc(me)+'</h1></div><button class="btn ghost sm" style="background:#fff" data-act="dlogout">Se déconnecter</button></div><div class="dtabs"><a href="#chauffeur"'+(cur==='chauffeur'?' aria-current="page"':'')+'>Courses</a><a href="#d-stats"'+(cur==='d-stats'?' aria-current="page"':'')+'>Mes stats</a></div>';
+  var cur=location.hash.slice(1);cur=(cur==='d-stats'||cur==='d-profil')?cur:'chauffeur';
+  return '<div class="dh"><div><small>Espace chauffeur</small><h1>'+esc(me)+'</h1></div><button class="btn ghost sm" style="background:#fff" data-act="dlogout">Se déconnecter</button></div><div class="dtabs"><a href="#chauffeur"'+(cur==='chauffeur'?' aria-current="page"':'')+'>Courses</a><a href="#d-stats"'+(cur==='d-stats'?' aria-current="page"':'')+'>Mes stats</a><a href="#d-profil"'+(cur==='d-profil'?' aria-current="page"':'')+'>Ma fiche</a></div>';
 }
 function renderDriver(){
   var el=$('#d-main'),names=drivers();
@@ -1105,7 +1127,8 @@ function renderDriver(){
     return;
   }
   var me=S.driver,h=dHead(me),route_=location.hash.slice(1);
-  if(route_==='d-stats'){
+  if(route_==='d-profil'){h+=profileForm(me)}
+  else if(route_==='d-stats'){
     var st=drvStats(me),tot=st.rated.length;
     h+='<div class="kpis"><div class="kpi"><small>Courses terminées</small><b>'+st.done.length+'</b></div><div class="kpi"><small>Note moyenne</small><b>'+(tot?f1(st.avg)+' / 5':'–')+'</b>'+(tot?stars(st.avg):'')+'</div><div class="kpi"><small>Avis reçus</small><b>'+tot+'</b></div><div class="kpi"><small>Chiffre généré</small><b>'+money(st.rev)+'</b></div><div class="kpi"><small>À venir</small><b>'+st.upcoming.length+'</b></div></div>';
     h+='<div class="box"><h3 style="margin:0 0 6px">Répartition des notes</h3>'+[5,4,3,2,1].map(function(n){var c=st.dist[n];return '<div class="rbar"><span>'+n+' ★</span><div><i style="width:'+(tot?Math.round(c/tot*100):0)+'%"></i></div><span>'+c+'</span></div>'}).join('')+'</div>';
@@ -1225,9 +1248,9 @@ act.newcode=function(b){var c=S.crew.filter(function(x){return x.id===b.dataset.
 /* ===== Carte de San Andreas ===== */
 var mapSel=[];
 function mpx(a){return [a.x*8.5,a.y*12]}
-function drawMap(){
-  var el=$('#mapsvg');if(!el)return;
-  var land='36,3 52,1 60,6 70,12 78,20 86,28 88,40 84,50 80,58 74,63 70,72 67,82 63,90 57,95 49,97 41,96 34,93 28,89 24,84 20,76 15,68 10,62 7,57 7,47 13,38 19,28 27,19 31,10';
+var LAND='36,3 52,1 60,6 70,12 78,20 86,28 88,40 84,50 80,58 74,63 70,72 67,82 63,90 57,95 49,97 41,96 34,93 28,89 24,84 20,76 15,68 10,62 7,57 7,47 13,38 19,28 27,19 31,10';
+function mapBase(){
+  var land=LAND;
   var P=function(l){return l.split(' ').map(function(q){var a=q.split(',');return (a[0]*8.5)+','+(a[1]*12)}).join(' ')};
   var g='<defs><pattern id="mg" width="85" height="120" patternUnits="userSpaceOnUse"><path d="M85 0H0V120" fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5"/></pattern></defs><rect width="850" height="1200" fill="url(#mg)"/>';
   g+='<polygon points="'+P(land)+'" fill="#2d4a35" stroke="#8fb596" stroke-width="3" stroke-linejoin="round"/>';
@@ -1239,6 +1262,11 @@ function drawMap(){
   g+='<text x="60" y="1090" font-size="20" fill="#9fb8cc" font-family="sans-serif">Pacifique</text>';
   g+='<g transform="translate(40,70)" fill="none" stroke="#fff" stroke-opacity=".7"><path d="M0 0v-26M-8-14L0-30L8-14" stroke-width="3"/></g><text x="30" y="92" fill="#fff" fill-opacity=".7" font-size="18" font-family="sans-serif">N</text>';
   g+='<g transform="translate(40,1150)" stroke="#fff" stroke-opacity=".8"><path d="M0 0h85" stroke-width="3"/><path d="M0-6v12M85-6v12" stroke-width="3"/></g><text x="130" y="1157" fill="#fff" fill-opacity=".8" font-size="19" font-family="sans-serif">1 km</text>';
+  return g;
+}
+function drawMap(){
+  var el=$('#mapsvg');if(!el)return;
+  var g=mapBase();
   if(mapSel.length===2){var a=mpx(ap(mapSel[0])),b=mpx(ap(mapSel[1]));g+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#f4d58a" stroke-width="7" stroke-dasharray="16 11" stroke-linecap="round"/>'}
   AP.forEach(function(a){var m=mpx(a),sel=mapSel.indexOf(a.c),hub=a.c===HUB,left=a.x>68;
     g+='<g class="mk" data-act="mapPick" data-c="'+esc(a.c)+'" role="button" tabindex="0" aria-label="'+esc(a.city)+'"><circle cx="'+m[0]+'" cy="'+m[1]+'" r="30" fill="transparent"/><circle class="d" cx="'+m[0]+'" cy="'+m[1]+'" r="'+(sel>-1?17:13)+'" fill="'+(sel===0?'#5ad19a':sel===1?'#f4d58a':hub?'#d9b46a':'#fff')+'" stroke="#0d2233" stroke-width="5"/>'+(sel>-1?'<text x="'+m[0]+'" y="'+(m[1]+9)+'" text-anchor="middle" style="font-size:22px;fill:#0d2233;stroke:none">'+(sel+1)+'</text>':'')+'<text x="'+(left?m[0]-26:m[0]+26)+'" y="'+(m[1]+9)+'" text-anchor="'+(left?'end':'start')+'">'+esc(a.city)+'</text></g>';
@@ -1256,13 +1284,106 @@ act.mapPick=function(b){var c=b.dataset.c;if(mapSel.length>=2)mapSel=[];if(mapSe
 act.mapReset=function(){mapSel=[];drawMap()};
 act.mapBook=function(){if(mapSel.length<2)return;$('#from').value=mapSel[0];$('#to').value=mapSel[1];go('accueil');toast('Trajet prérempli. Choisis la date et l\'heure.')};
 document.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('mk')){e.preventDefault();act.mapPick(e.target)}});
+
+/* ===== Fiches chauffeurs et mise à disposition ===== */
+function ensureProfiles(){
+  var j0=S.cfg.jobs[0].n,ch2=false;
+  S.crew.forEach(function(c,i){if(c.role===j0&&c.hourly==null){var h=hash('p'+c.name);c.hourly=200+(h%8)*25;c.minH=1;c.maxH=8;c.avail=!!c.demo;c.exp=c.demo?1+h%6:0;c.langs=c.demo?(h%2?'Français, Anglais':'Français'):'Français';c.veh=c.demo?['Schafter V12','Cognoscenti','Baller LE LWB','Stretch'][h%4]:'';c.spec=c.demo?['Transferts aéroport','Soirées et événements','Longues distances','Courses d\'affaires'][h%4]:'';c.bio=c.demo?'Chauffeur en tenue, ponctuel et discret. Eau fraîche et Wi-Fi à bord.':'';ch2=true}});
+  if(ch2)save();
+}
+ensureProfiles();
+function initials(n){return n.split(/\s+/).slice(0,2).map(function(x){return x[0]||''}).join('').toUpperCase()}
+function ficheHTML(c,opt){
+  opt=opt||{};var q=drvStats(c.name),n=q.rated.length;
+  var chips=[];if(c.langs)chips.push('🗣 '+esc(c.langs));if(c.spec)chips.push(esc(c.spec));if(c.veh)chips.push('🚘 '+esc(c.veh));
+  var foot=c.hourly?'<div><b>'+money(c.hourly)+'</b> <small>/ heure</small></div>':'<div class="off">Tarif non renseigné</div>';
+  var act=opt.noAct?'':(c.avail&&c.hourly?'<button class="btn sm" data-act="hire" data-id="'+esc(c.id)+'">Mettre à disposition</button>':'<span class="off">Indisponible</span>');
+  return '<article class="fc"><div class="hd2"><div class="av" aria-hidden="true">'+esc(initials(c.name))+'</div><div><h3>'+esc(c.name)+'</h3><div class="sub2">'+esc(c.rank||'Chauffeur')+(c.exp?' · '+c.exp+' an'+(c.exp>1?'s':'')+' d\'expérience':'')+'</div><div>'+(n?stars(q.avg)+' <small class="hint">'+f1(q.avg)+' · '+n+' avis · '+q.done.length+' courses</small>':'<small class="hint">Pas encore noté · '+q.done.length+' course'+(q.done.length>1?'s':'')+'</small>')+'</div></div></div>'+(c.bio?'<p class="bio">'+esc(c.bio)+'</p>':'')+(chips.length?'<div class="chips">'+chips.map(function(x){return '<span>'+x+'</span>'}).join('')+'</div>':'')+'<div class="ft2">'+foot+act+'</div></article>';
+}
+function renderCrew(){
+  var j0=S.cfg.jobs[0].n,l=S.crew.filter(function(c){return c.role===j0&&c.st==='Actif'}).sort(function(a,b){return (b.avail?1:0)-(a.avail?1:0)||drvStats(b.name).avg-drvStats(a.name).avg});
+  $('#crewcards').innerHTML=l.map(function(c){return ficheHTML(c)}).join('')||'<p class="hint">Aucun chauffeur pour le moment.</p>';
+}
+function hireTotal(c){var h=+$('#h-hours').value||0;return Math.round(c.hourly*h)}
+act.hire=function(b){
+  var c=S.crew.filter(function(x){return x.id===b.dataset.id})[0];if(!c||!c.avail||!c.hourly)return;
+  var m=me(),hs='';for(var h=(c.minH||1);h<=(c.maxH||8);h++)hs+='<option value="'+h+'">'+h+' heure'+(h>1?'s':'')+'</option>';
+  openOv('<h3>Mettre '+esc(c.name)+' à disposition</h3><p class="hint">Le chauffeur reste avec toi pendant toute la durée choisie. Tarif de '+esc(c.name)+' : '+money(c.hourly)+' par heure.</p><div class="frm" style="margin-top:12px"><div class="field"><label for="h-date">Date</label><input id="h-date" type="date" value="'+today()+'" min="'+today()+'"></div><div class="field"><label for="h-time">Heure de début</label><input id="h-time" type="time" value="'+hm(Math.min(Math.ceil((nowMin()+15)/15)*15,23*60+45))+'"></div><div class="field"><label for="h-hours">Durée</label><select id="h-hours">'+hs+'</select></div><div class="field"><label for="h-from">Prise en charge</label><select id="h-from">'+AP.map(function(a){return '<option value="'+esc(a.c)+'"'+(a.c===HUB?' selected':'')+'>'+esc(a.city)+'</option>'}).join('')+'</select></div></div><div class="field" style="margin-top:12px"><label for="h-note">Précision sur le lieu (facultatif)</label><input id="h-note" maxlength="60" autocomplete="off" placeholder="Adresse ou repère"></div><div class="field" style="margin-top:12px"><label for="h-name">Nom RP du client</label><input id="h-name" autocomplete="off" value="'+esc(m?m.name:'')+'"></div><div class="field" style="margin-top:12px"><label for="b-tel">Numéro de téléphone RP</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="555-0123" value="'+esc((m&&m.tel)||S.tel||'')+'"></div><div class="total"><span>Total</span><span id="h-tot">'+money(c.hourly*(c.minH||1))+'</span></div><p class="err" id="err-b" role="alert"></p><button class="btn" id="h-ok" type="button" style="width:100%" data-id="'+esc(c.id)+'">Confirmer la mise à disposition</button>');
+  $('#h-hours').onchange=function(){$('#h-tot').textContent=money(hireTotal(c))};
+  $('#h-ok').onclick=function(){
+    var date=$('#h-date').value,st=tmin($('#h-time').value),hrs=+$('#h-hours').value,nm=$('#h-name').value.trim(),tel=$('#b-tel').value.trim(),er=$('#err-b');
+    if(!date||date<today()){er.textContent='Choisis une date à partir d\'aujourd\'hui.';return}
+    if(st==null){er.textContent='Choisis une heure de début.';return}
+    if(date===today()&&st<nowMin()){er.textContent='Cette heure est déjà passée.';return}
+    if(!nm){er.textContent='Renseigne ton nom RP.';return}
+    if(!/^[0-9 .\-+]{3,20}$/.test(tel)||tel.replace(/\D/g,'').length<3){er.textContent='Renseigne ton numéro de téléphone RP (chiffres, ex. 555-0123).';return}
+    var arr=st+hrs*60;
+    var clash=S.bookings.some(function(x){return x.drv===c.name&&x.date===date&&x.st!=='annulé'&&x.st!=='terminée'&&x.acc!==false&&st<x.arr&&arr>x.dep});
+    if(clash){er.textContent='Ce chauffeur est déjà pris sur ce créneau. Change l\'heure ou la durée.';return}
+    var clash2=S.bookings.some(function(x){return x.kind==='dispo'&&x.only===c.name&&x.date===date&&x.st!=='annulé'&&x.st!=='terminée'&&st<x.arr&&arr>x.dep});
+    if(clash2){er.textContent='Ce chauffeur est déjà réservé sur ce créneau.';return}
+    var mm=me(),total=Math.round(c.hourly*hrs),earn=mm?Math.round(total*RATE[0]*(1+TIERS[tierIdx(mm.tm)].bonus)):0;
+    var bkg={ref:'VC'+rid(5),key:'D'+rid(6)+'|'+date,no:'DISPO',kind:'dispo',hours:hrs,from:$('#h-from').value,to:$('#h-from').value,date:date,dep:st,arr:arr,cls:0,ac:c.veh||'Véhicule du chauffeur',drv:c.name,only:c.name,acc:false,pax:[nm],tel:tel,note:($('#h-note').value||'').trim(),total:total,plate:'VLR '+(100+Math.floor(Math.random()*900)),st:'confirmé',mid:mm?mm.id:null,miles:earn,ts:Date.now()};
+    S.bookings.unshift(bkg);S.tel=tel;if(mm){mm.tel=tel;credit(mm,earn,'Mise à disposition '+c.name)}
+    save();updateChip();renderLoyalty();renderMine();showPass(bkg,true);
+  };
+};
+act.psave=function(){
+  var c=S.crew.filter(function(x){return x.name===S.driver})[0],er=$('#err-p');if(!c)return;
+  var hr=+$('#pf-hourly').value,mn=Math.max(1,Math.round(+$('#pf-min').value||1)),mx=Math.max(mn,Math.round(+$('#pf-max').value||mn));
+  if($('#pf-avail').checked&&!(hr>0)){er.textContent='Indique un tarif horaire pour être mis à disposition.';return}
+  c.hourly=hr>0?Math.round(hr):0;c.minH=mn;c.maxH=Math.min(24,mx);c.avail=$('#pf-avail').checked;
+  c.bio=$('#pf-bio').value.trim().slice(0,300);c.langs=$('#pf-langs').value.trim().slice(0,80);c.spec=$('#pf-spec').value.trim().slice(0,80);c.veh=$('#pf-veh').value.trim().slice(0,60);c.exp=Math.max(0,Math.round(+$('#pf-exp').value||0));c.phone=$('#pf-phone').value.trim().slice(0,20);
+  save();er.textContent='';toast('Fiche enregistrée.');renderDriver();
+};
+function profileForm(me){
+  var c=S.crew.filter(function(x){return x.name===me})[0];if(!c)return '<div class="box"><p class="hint">Fiche introuvable.</p></div>';
+  var f=function(id,l,v,ex){return '<div class="field"><label for="'+id+'">'+l+'</label><input id="'+id+'" value="'+esc(v==null?'':v)+'" autocomplete="off"'+(ex||'')+'></div>'};
+  return '<h2 class="dh2">Aperçu de ta fiche</h2><div style="max-width:380px">'+ficheHTML(c,{noAct:true})+'</div><h2 class="dh2">Modifier ma fiche</h2><div class="box"><div class="field"><label for="pf-bio">Présentation</label><textarea id="pf-bio" maxlength="300" placeholder="Qui es-tu, ton style, ce que tu proposes à bord...">'+esc(c.bio||'')+'</textarea></div><div class="frm" style="margin-top:12px">'+f('pf-langs','Langues',c.langs)+f('pf-spec','Spécialité',c.spec)+f('pf-veh','Véhicule habituel',c.veh)+f('pf-exp','Années d\'expérience',c.exp||0,' type="number" min="0"')+f('pf-phone','Téléphone RP',c.phone||'',' type="tel" inputmode="tel"')+'</div><h3 style="margin:20px 0 4px">Mise à disposition</h3><p class="hint" style="margin-bottom:10px">Un client peut te réserver pour une durée choisie, à ton tarif horaire.</p><label class="chk" style="margin-bottom:12px"><input type="checkbox" id="pf-avail"'+(c.avail?' checked':'')+'> Je suis disponible à la mise à disposition</label><div class="frm">'+f('pf-hourly','Tarif par heure ($)',c.hourly||'',' type="number" min="0" step="5" inputmode="numeric"')+f('pf-min','Durée minimum (heures)',c.minH||1,' type="number" min="1" max="24"')+f('pf-max','Durée maximum (heures)',c.maxH||8,' type="number" min="1" max="24"')+'</div><p class="err" id="err-p" role="alert"></p><button class="btn" data-act="psave" style="width:100%;margin-top:12px">Enregistrer ma fiche</button></div>';
+}
+
+/* ===== Choix du point exact sur la carte ===== */
+var pickW='from',pickPt=null;
+function inLand(x,y){var pts=LAND.split(' ').map(function(q){var a=q.split(',');return [+a[0],+a[1]]}),ins=false;for(var i=0,j=pts.length-1;i<pts.length;j=i++){var xi=pts[i][0],yi=pts[i][1],xj=pts[j][0],yj=pts[j][1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function pickDraw(){
+  var g=mapBase();
+  AP.forEach(function(a){var m=mpx(a);g+='<circle cx="'+m[0]+'" cy="'+m[1]+'" r="9" fill="#fff" fill-opacity=".85" stroke="#0d2233" stroke-width="3"/><text x="'+(a.x>68?m[0]-16:m[0]+16)+'" y="'+(m[1]+8)+'" text-anchor="'+(a.x>68?'end':'start')+'" style="font-family:sans-serif;font-weight:700;font-size:21px;fill:#fff;stroke:#0d2233;stroke-width:4px;paint-order:stroke">'+esc(a.city)+'</text>'});
+  var other=$('#'+(pickW==='from'?'to':'from')).value;
+  if(other&&pickPt){var o=mpx(ap(other)),q=[pickPt.x*8.5,pickPt.y*12];g+='<line x1="'+o[0]+'" y1="'+o[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="#f4d58a" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/>'}
+  if(pickPt){var m2=[pickPt.x*8.5,pickPt.y*12];g+='<g><circle cx="'+m2[0]+'" cy="'+m2[1]+'" r="26" fill="#f4d58a" fill-opacity=".35"/><circle cx="'+m2[0]+'" cy="'+m2[1]+'" r="12" fill="#e5484d" stroke="#fff" stroke-width="5"/></g>'}
+  $('#pickmap').innerHTML=g;
+  var inf=$('#pickinfo');
+  if(!pickPt){inf.innerHTML='<p class="hint">Touche la carte pour placer le point exact.</p>';$('#pick-ok').disabled=true;return}
+  var c='@'+pickPt.x.toFixed(1)+','+pickPt.y.toFixed(1),A=ap(c),otherA=other?ap(other):null;
+  inf.innerHTML='<div class="row" style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span>Quartier proche</span><b>'+esc(A.near?A.near.city:'–')+' ('+kmf(kmS(A,A.near||A))+')</b></div>'+(otherA?'<div style="display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-top:6px"><span>Distance '+(pickW==='from'?'jusqu\'à la destination':'depuis la prise en charge')+'</span><b>'+kmf(dist(A,otherA))+'</b></div>':'');
+  $('#pick-ok').disabled=false;
+}
+act.pick=function(b){
+  pickW=b.dataset.w;var cur=$('#'+pickW).value,a=cur?ap(cur):null;pickPt=a&&a.custom?{x:a.x,y:a.y}:null;
+  openOv('<h3>'+(pickW==='from'?'Où es-tu ?':'Où vas-tu ?')+'</h3><p class="hint">Touche la carte pour choisir le point exact. Un point au milieu de l\'eau n\'est pas accepté.</p><svg id="pickmap" viewBox="0 0 850 1200" role="img" aria-label="Carte pour choisir un point"></svg><div id="pickinfo" style="margin:10px 0"></div><div class="field"><label for="pick-lbl">Précision (adresse, repère) · facultatif</label><input id="pick-lbl" maxlength="40" autocomplete="off" placeholder="Ex. devant le Pillbox, parking nord" value="'+esc(a&&a.custom&&S.pts&&S.pts[cur]&&S.pts[cur].indexOf('Près de')!==0?S.pts[cur]:'')+'"></div><button class="btn" id="pick-ok" style="width:100%;margin-top:12px" data-act="pickok" disabled>Valider ce point</button>');
+  var svg=$('#pickmap');
+  svg.addEventListener('click',function(e){
+    var x,y;
+    try{var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var q=pt.matrixTransform(svg.getScreenCTM().inverse());x=q.x/8.5;y=q.y/12}catch(er){var r=svg.getBoundingClientRect();x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100}
+    pickTap(x,y);
+  });
+  pickDraw();
+};
+function pickTap(x,y){if(x<0||x>100||y<0||y>100)return;if(!inLand(x,y)){toast('Choisis un point sur la terre.');return}pickPt={x:Math.round(x*10)/10,y:Math.round(y*10)/10};pickDraw()}
+act.pickok=function(){
+  if(!pickPt)return;var c='@'+pickPt.x.toFixed(1)+','+pickPt.y.toFixed(1);
+  if(!S.pts)S.pts={};var lb=($('#pick-lbl').value||'').trim();
+  var nr=ap(c).near;S.pts[c]=lb?lb:('Près de '+(nr?nr.city:'la carte'));
+  var sel=$('#'+pickW);if(!$$('option',sel).some(function(o){return o.value===c}))sel.insertAdjacentHTML('afterbegin','<option value="'+esc(c)+'">📍 '+esc(S.pts[c])+'</option>');else $$('option',sel).forEach(function(o){if(o.value===c)o.textContent='📍 '+S.pts[c]});
+  sel.value=c;save();closeOv();toast('Point enregistré.');
+};
 seedRates();
 
 /* Routage par hash : une page à la fois */
-var CP=['accueil','offres','lieux','suivi','gammes','vehicules','cercle','mes-courses','recrutement'];
+var CP=['accueil','offres','lieux','chauffeurs','suivi','gammes','vehicules','cercle','mes-courses','recrutement'];
 var EM={};ENAV.forEach(function(g){g[1].forEach(function(x){EM[x[0]]=x[1]})});EM.entreprise='ov';
 function route(){
-  var h=location.hash.slice(1),ent=EM[h]!=null,drv=(h==='chauffeur'||h==='d-stats');
+  var h=location.hash.slice(1),ent=EM[h]!=null,drv=(h==='chauffeur'||h==='d-stats'||h==='d-profil');
   document.body.dataset.space=ent?'e':drv?'d':'c';$('#nav-c').classList.remove('open');
   $('#space-c').hidden=ent||drv;$('#space-e').hidden=!ent;$('#space-d').hidden=!drv;$('#nav-c').style.display=(ent||drv)?'none':'';$('#sw-d').setAttribute('aria-current',drv);
   $('#sw-c').setAttribute('aria-current',!ent&&!drv);$('#sw-e').setAttribute('aria-current',ent);
@@ -1273,7 +1394,7 @@ function route(){
     var p=CP.indexOf(h)>-1?h:'accueil';
     $$('.page').forEach(function(s){s.classList.toggle('on',s.id==='pg-'+p)});
     $$('#nav-c a,#tabbar a').forEach(function(a){if(a.dataset.pg===p)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    if(p==='suivi')board();if(p==='cercle')renderLoyalty();if(p==='mes-courses')renderMine();
+    if(p==='chauffeurs')renderCrew();if(p==='suivi')board();if(p==='cercle')renderLoyalty();if(p==='mes-courses')renderMine();
   }
   window.scrollTo(0,0);
 }
