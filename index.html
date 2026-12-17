@@ -1182,7 +1182,7 @@ function renderDriver(){
     el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Qui es-tu ?</h1></div></div><form class="box" id="f-drv" style="margin-top:16px"><div class="field"><label for="d-who">Ton nom</label><select id="d-who">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></div><div class="field" style="margin-top:12px"><label for="d-code">Ton code</label><input id="d-code" type="password" inputmode="numeric" autocomplete="off" required></div><p class="hint" style="margin:10px 0 14px">Ton code est donné par l\'entreprise.</p><p class="err" id="err-d" role="alert"></p><button class="btn" type="submit" style="width:100%">Entrer</button></form>';
     return;
   }
-  var me=S.driver,h=dHead(me),route_=location.hash.slice(1);
+  var me=S.driver,h=dHead(me)+nfBlock(me),route_=location.hash.slice(1);
   if(route_==='d-profil'){h+=profileForm(me)}
   else if(route_==='d-stats'){
     var st=drvStats(me),tot=st.rated.length;
@@ -1203,20 +1203,40 @@ function renderDriver(){
 }
 act.dtake=function(b){var x=bk(b.dataset.r);if(!x||!isPool(x)){toast('Course déjà prise.');renderDriver();return}x.drv=S.driver;x.acc=true;save();board();renderDriver();toast('Course prise.')};
 act.drel=function(b){var x=bk(b.dataset.r);if(!x)return;x.acc=false;save();board();renderDriver();toast('Course rendue.')};
-act.dstep=function(b){var x=bk(b.dataset.r);if(!x)return;x.st=b.dataset.s;if(x.st==='terminée')x.done=Date.now();save();board();renderDriver();toast(x.st==='terminée'?'Course terminée. Le client peut te noter.':'Statut mis à jour.')};
+act.dstep=function(b){var x=bk(b.dataset.r);if(!x)return;x.st=b.dataset.s;if(x.st==='terminée'){x.done=Date.now();x.rq=1}save();board();renderDriver();toast(x.st==='terminée'?'Course terminée. Le client va te noter.':'Statut mis à jour.')};
 act.dlogout=function(){S.driver=null;save();renderDriver()};
 
 
 /* Avis côté client */
-var rateVal=0;
+var rateVal=0,ratePop=false,rateShown={},nfSeen={};
 function reviewBlock(b){
   if(b.st!=='terminée')return '';
   if(b.rate)return '<div class="box" style="margin-top:14px"><b>Ton avis</b><div style="margin:6px 0">'+stars(b.rate)+'</div>'+(b.cmt?'<p class="hint">« '+esc(b.cmt)+' »</p>':'')+'</div>';
   rateVal=0;
   return '<div class="box" style="margin-top:14px" id="rate-box"><b>Comment était ta course avec '+esc(b.drv)+' ?</b><div class="rate-in" id="rate-in">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-act="rstar" data-n="'+n+'" aria-label="'+n+' étoile'+(n>1?'s':'')+'">★</button>'}).join('')+'</div><div class="field"><label for="r-cmt">Commentaire (facultatif)</label><textarea id="r-cmt" maxlength="240" placeholder="Ponctualité, conduite, accueil..."></textarea></div><p class="err" id="err-r" role="alert"></p><button class="btn" style="width:100%;margin-top:10px" data-act="rsend" data-r="'+esc(b.ref)+'">Envoyer mon avis</button></div>';
 }
+
+/* Popup de note côté client et notification chauffeur */
+function ratePrompt(){
+  if(document.body.dataset.space!=='c'||ovEl.classList.contains('on'))return;
+  var b=S.bookings.filter(function(x){return !x.demo&&x.st==='terminée'&&x.drv&&!x.rate&&x.rq&&!rateShown[x.ref]})[0];
+  if(!b)return;rateShown[b.ref]=1;ratePop=true;
+  openOv('<h3>Course terminée</h3><p class="hint">'+esc(ap(b.from).city)+' vers '+esc(ap(b.to).city)+' avec '+esc(b.drv)+'. Note ta course.</p>'+reviewBlock(b)+'<button class="btn ghost" style="width:100%;margin-top:8px" data-act="close">Plus tard</button>');
+}
+function nfList(me){return S.bookings.filter(function(b){return b.drv===me&&b.rate&&b.nf})}
+function nfBlock(me){
+  var l=nfList(me);if(!l.length)return '';
+  return '<div class="box" style="margin:0 0 14px;border:2px solid #c9962b"><b>Tu as été noté</b>'+l.map(function(b){return '<div class="rev" style="margin-top:8px"><div>'+stars(b.rate)+' <small class="hint">'+esc(ap(b.from).city)+' vers '+esc(ap(b.to).city)+'</small></div>'+(b.cmt?'<p class="hint">« '+esc(b.cmt)+' »</p>':'')+'</div>'}).join('')+'<button class="btn" style="width:100%;margin-top:10px" data-act="nfok">OK</button></div>';
+}
+act.nfok=function(){nfList(S.driver).forEach(function(b){delete b.nf});save();renderDriver()};
+function nfPoll(){
+  if(document.body.dataset.space==='d'&&S.driver){var n=nfList(S.driver).filter(function(b){return !nfSeen[b.ref]});if(n.length){n.forEach(function(b){nfSeen[b.ref]=1});toast('Nouvelle note : '+n[0].rate+' / 5');renderDriver()}}
+  ratePrompt();
+}
+window.addEventListener('storage',function(e){if(e.key!==SK||!e.newValue)return;try{var n=JSON.parse(e.newValue);S.bookings=n.bookings||S.bookings;S.ov=n.ov||S.ov}catch(x){}if(document.body.dataset.space==='d'&&S.driver)renderDriver();nfPoll()});
+setInterval(nfPoll,2500);
 act.rstar=function(b){rateVal=+b.dataset.n;$$('#rate-in button').forEach(function(x){x.classList.toggle('on',+x.dataset.n<=rateVal)})};
-act.rsend=function(b){var x=bk(b.dataset.r);if(!x)return;if(!rateVal){$('#err-r').textContent='Choisis une note de 1 à 5 étoiles.';return}x.rate=rateVal;x.cmt=($('#r-cmt').value||'').trim().slice(0,240);x.rts=Date.now();save();renderMine();showPass(x,false);toast('Merci pour ton avis.');if(location.hash==='#e-avis')renderTab()};
+act.rsend=function(b){var x=bk(b.dataset.r);if(!x)return;if(!rateVal){$('#err-r').textContent='Choisis une note de 1 à 5 étoiles.';return}x.rate=rateVal;x.cmt=($('#r-cmt').value||'').trim().slice(0,240);x.rts=Date.now();x.nf=1;save();renderMine();if(ratePop){ratePop=false;closeOv()}else showPass(x,false);toast('Merci pour ton avis.');if(location.hash==='#e-avis')renderTab()};
 act.delrate=function(b){var x=bk(b.dataset.r);if(!x)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer';return}delete x.rate;delete x.cmt;delete x.rts;save();refresh()};
 function seedRates(){
   if(S.rs1)return;S.rs1=1;var t0=today(),cm=['Ponctuel et très courtois.','Voiture impeccable, conduite souple.','Rien à redire.','Un peu de retard mais agréable.','Excellent service, je recommande.'];
