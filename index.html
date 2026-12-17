@@ -668,7 +668,7 @@ if((S.mapv||0)<2){
 if((S.mapv||0)<3){S.mapv=3;DEF.airports.forEach(function(d){var f=S.cfg.airports.filter(function(a){return a.c===d.c})[0];if(f){f.x=d.x;f.y=d.y}else S.cfg.airports.push(clone(d))})}
 if(S.cfg.pricing.road==null)S.cfg.pricing.road=1.3;
 (function(){var j=JSON.stringify(S.cfg);if(j.indexOf('Velours')>-1||j.indexOf('VELOURS')>-1)S.cfg=JSON.parse(j.replace(/VELOURS/g,'ONYX').replace(/Velours/g,'Onyx'))})();
-function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+var SYNC=null;function save(){try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}if(SYNC)SYNC.push()}
 
 /* Catalogue actif, dérivé de S.cfg */
 var AP,FLEET,TIERS,REW,CABS,MULT,CLS,RATE,OFFS,PR,HUB;
@@ -1596,6 +1596,76 @@ function route(){
   }
   window.scrollTo(0,0);
 }
+/* ===== Base partagée en ligne (Supabase) ===== */
+var SB={u:'https://gyxkprvgiztbuvihsmow.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5eGtwcnZnaXp0YnV2aWhzbW93Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NTgzODksImV4cCI6MjExMzAzNDM4OX0.xZAOH_O_VXeBmuUsk2ML4Ei4EzOl2Uljs-2OG6bW1DM'};
+var SY={known:{},stamp:{},busy:false,dirty:false,t:null,online:false,flag:'onyx.synced.v1'};
+function sbf(path,o){o=o||{};var h={apikey:SB.k,Authorization:'Bearer '+SB.k,'Content-Type':'application/json'};for(var k in (o.h||{}))h[k]=o.h[k];
+  return fetch(SB.u+'/rest/v1/'+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})})}
+function cj(o){if(o===null||typeof o!=='object')return JSON.stringify(o);if(Array.isArray(o))return '['+o.map(cj).join(',')+']';return '{'+Object.keys(o).sort().filter(function(k){return o[k]!==undefined}).map(function(k){return JSON.stringify(k)+':'+cj(o[k])}).join(',')+'}'}
+function localDocs(){
+  var d={};
+  [['members','id'],['crew','id'],['apps','id'],['flights','id'],['bookings','ref']].forEach(function(c){(S[c[0]]||[]).forEach(function(x){if(x&&x[c[1]]!=null)d[c[0]+'|'+x[c[1]]]=x})});
+  d['single|cfg']={v:S.cfg};d['single|ov']={v:S.ov||{}};d['single|paid']={v:S.paid||{}};d['single|pts']={v:S.pts||{}};
+  if(S.ecode)d['single|ecode']={v:S.ecode};
+  return d;
+}
+function sbPush(){
+  var L=localDocs(),up=[],del=[],k;
+  for(k in L){var j=cj(L[k]);if(SY.known[k]!==j)up.push([k,j,L[k]])}
+  for(k in SY.known)if(!(k in L))del.push(k);
+  if(!up.length&&!del.length)return Promise.resolve();
+  var rows=up.map(function(u){var p=u[0].split('|');return {col:p[0],id:p.slice(1).join('|'),data:u[2]}}),jobs=[];
+  for(var i=0;i<rows.length;i+=100)jobs.push(sbf('docs?on_conflict=col,id',{m:'POST',h:{Prefer:'resolution=merge-duplicates,return=minimal'},b:rows.slice(i,i+100)}));
+  del.forEach(function(k){var p=k.split('|');jobs.push(sbf('docs?col=eq.'+encodeURIComponent(p[0])+'&id=eq.'+encodeURIComponent(p.slice(1).join('|')),{m:'DELETE'}).then(function(){delete SY.known[k]}))});
+  return Promise.all(jobs).then(function(){up.forEach(function(u){SY.known[u[0]]=u[1]})});
+}
+function busyUI(){var a=document.activeElement;return ovEl.classList.contains('on')||$('#plov').classList.contains('on')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))}
+function sbApply(rows){
+  var by={},L=localDocs(),changed=false,seen={};
+  rows.forEach(function(r){var k=r.col+'|'+r.id,j=cj(r.data);seen[k]=1;SY.stamp[k]=r.updated_at;
+    if(!SY.force&&k in L&&cj(L[k])!==SY.known[k])return;
+    if(cj(L[k])!==j)changed=true;SY.known[k]=j;(by[r.col]=by[r.col]||[]).push(r.data)});
+  Object.keys(SY.known).forEach(function(k){if(!seen[k]){if(!SY.force&&k in L&&cj(L[k])!==SY.known[k])return;delete SY.known[k];if(k in L)changed=true}});
+  if(!changed)return false;
+  ['members','crew','apps','flights'].forEach(function(c){S[c]=by[c]||[]});
+  S.bookings=(by.bookings||[]).sort(function(a,b){return (b.ts||0)-(a.ts||0)});
+  (by.single||[]).forEach(function(r){});
+  return {by:by};
+}
+function sbSingles(rows){rows.forEach(function(r){if(r.col!=='single')return;var v=r.data&&r.data.v;
+  if(r.id==='cfg'&&v){S.cfg=v;Object.keys(DEF).forEach(function(k){if(S.cfg[k]==null)S.cfg[k]=clone(DEF[k])});if(S.cfg.pricing&&S.cfg.pricing.road==null)S.cfg.pricing.road=1.3;applyCfg()}
+  else if(r.id==='ov')S.ov=v||{};else if(r.id==='paid')S.paid=v||{};else if(r.id==='pts')S.pts=v||{};else if(r.id==='ecode')S.ecode=v})}
+function sbPull(first){
+  return sbf('docs?select=col,id,updated_at&order=created_at').then(function(list){
+    var diff=list.length!==Object.keys(SY.stamp).length;
+    if(!diff)list.forEach(function(r){if(SY.stamp[r.col+'|'+r.id]!==r.updated_at)diff=true});
+    if(!diff&&!first)return;
+    return sbf('docs?select=col,id,data,updated_at&col=neq.meta&order=created_at').then(function(rows){
+      SY.stamp={};var res=sbApply(rows);
+      if(res){sbSingles(rows);try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}SY.pending=true}
+    })})
+}
+function sbRefresh(){
+  if(!SY.pending||busyUI())return;SY.pending=false;var y=window.scrollY;route();window.scrollTo(0,y);
+}
+function sbCycle(){
+  if(SY.busy)return;SY.busy=true;
+  var first=!SY.inited,p;
+  if(first){
+    p=sbf('docs?select=id&col=eq.meta&id=eq.init').then(function(r){
+      var had=localStorage.getItem(SY.flag)==='1';
+      if(r&&r.length){SY.inited=true;if(had)return sbPush().then(function(){return sbPull(true)});SY.force=true;return sbPull(true).then(function(){SY.force=false;localStorage.setItem(SY.flag,'1')},function(e){SY.force=false;throw e})}
+      return sbf('docs?on_conflict=col,id',{m:'POST',h:{Prefer:'resolution=ignore-duplicates,return=representation'},b:[{col:'meta',id:'init',data:{t:Date.now()}}]}).then(function(x){
+        if(x&&x.length){SY.inited=true;return sbPush().then(function(){return sbPull(true)}).then(function(){localStorage.setItem(SY.flag,'1')})}
+      })});
+  }else p=sbPush().then(function(){return sbPull(false)});
+  p.then(function(){SY.online=true;SY.dirty=false}).catch(function(e){SY.online=false}).then(function(){SY.busy=false;sbRefresh()});
+}
+SYNC={push:function(){SY.dirty=true;clearTimeout(SY.t);SY.t=setTimeout(sbCycle,500)}};
+setInterval(function(){if(document.visibilityState!=='hidden')sbCycle()},3000);
+window.addEventListener('focus',function(){sbCycle()});
+setTimeout(sbCycle,50);
+
 window.addEventListener('hashchange',route);
 
 $('#prev').onclick=function(){$('#rail').scrollBy({left:-340,behavior:'smooth'})};
