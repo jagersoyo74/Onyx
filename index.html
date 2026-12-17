@@ -435,6 +435,9 @@ footer .brand{color:var(--gold)}footer .brand small{color:#b9ac96}
 input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:46px;text-align:left;line-height:1.2}
 input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 .frm>*,.book .field,.book .grid>*{min-width:0}
+.app.lk{grid-template-columns:1fr;max-width:480px;margin:40px auto}.app.lk .side{display:none}
+.lockc{text-align:center}.lockc h2{margin:0 0 6px}.lockc .field{text-align:left;margin:14px 0}
+.lockc input,#d-code{letter-spacing:.3em;text-align:center;font-size:20px}
 /* Espace chauffeur */
 .dwrap{padding-top:26px;padding-bottom:60px;max-width:900px}
 .dh{background:linear-gradient(135deg,#0d0d10,#2c2415);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
@@ -872,9 +875,9 @@ function fillMb(){
   }).join('')||'<tr><td colspan="7" class="hint">Aucun membre.</td></tr>';
 }
 function jobOpts(){return S.cfg.jobs.map(function(j){return '<option>'+esc(j.n)+'</option>'}).join('')}
-function tabCr(){return '<h2>Chauffeurs et équipe</h2><p class="hint">Les membres au poste « '+esc(S.cfg.jobs[0].n)+' » à l\'état actif sont proposés aux clients. Les champs se modifient directement.</p><form class="box mt" id="ef-crew"><h3>Ajouter un membre</h3><div class="frm"><div class="field"><label for="ew-name">Nom RP</label><input id="ew-name" required autocomplete="off"></div><div class="field"><label for="ew-role">Poste</label><select id="ew-role">'+jobOpts()+'</select></div><div class="field"><label for="ew-rank">Grade</label><input id="ew-rank" value="Recrue" autocomplete="off"></div><button class="btn" type="submit">Ajouter</button></div></form><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Poste</th><th>Grade</th><th>Permis</th><th>Statut</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>'}
+function tabCr(){return '<h2>Chauffeurs et équipe</h2><p class="hint">Les membres au poste « '+esc(S.cfg.jobs[0].n)+' » à l\'état actif sont proposés aux clients. Les champs se modifient directement.</p><form class="box mt" id="ef-crew"><h3>Ajouter un membre</h3><div class="frm"><div class="field"><label for="ew-name">Nom RP</label><input id="ew-name" required autocomplete="off"></div><div class="field"><label for="ew-role">Poste</label><select id="ew-role">'+jobOpts()+'</select></div><div class="field"><label for="ew-rank">Grade</label><input id="ew-rank" value="Recrue" autocomplete="off"></div><button class="btn" type="submit">Ajouter</button></div></form><div class="box mt"><div class="tscroll"><table class="ttl"><thead><tr><th>Nom</th><th>Poste</th><th>Grade</th><th>Code</th><th>Permis</th><th>Statut</th><th></th></tr></thead><tbody id="tb"></tbody></table></div></div>'}
 function fillCr(){
-  $('#tb').innerHTML=S.crew.map(function(c,i){return '<tr><td>'+inp('crew.'+i+'.name',c.name,{label:'Nom'})+(c.demo?' <span class="pill mute">démo</span>':'')+'</td><td>'+inp('crew.'+i+'.role',c.role,{label:'Poste'})+'</td><td>'+inp('crew.'+i+'.rank',c.rank,{label:'Grade'})+'</td><td><span class="pill '+(c.lic==='Valide'?'ok':'go')+'">'+esc(c.lic)+'</span></td><td><span class="pill '+(c.st==='Actif'?'ok':'mute')+'">'+esc(c.st)+'</span></td><td><div class="acts"><button class="btn sm ghost" data-act="togc" data-id="'+esc(c.id)+'">'+(c.st==='Actif'?'Congé':'Réactiver')+'</button><button class="btn sm ghost" data-act="renc" data-id="'+esc(c.id)+'">Permis</button><button class="btn sm dark" data-act="delc" data-id="'+esc(c.id)+'">Retirer</button></div></td></tr>'}).join('')||'<tr><td colspan="6" class="hint">Aucun membre.</td></tr>';
+  $('#tb').innerHTML=S.crew.map(function(c,i){return '<tr><td>'+inp('crew.'+i+'.name',c.name,{label:'Nom'})+(c.demo?' <span class="pill mute">démo</span>':'')+'</td><td>'+inp('crew.'+i+'.role',c.role,{label:'Poste'})+'</td><td>'+inp('crew.'+i+'.rank',c.rank,{label:'Grade'})+'</td><td>'+inp('crew.'+i+'.code',c.code||'',{label:'Code de connexion'})+'</td><td><span class="pill '+(c.lic==='Valide'?'ok':'go')+'">'+esc(c.lic)+'</span></td><td><span class="pill '+(c.st==='Actif'?'ok':'mute')+'">'+esc(c.st)+'</span></td><td><div class="acts"><button class="btn sm ghost" data-act="togc" data-id="'+esc(c.id)+'">'+(c.st==='Actif'?'Congé':'Réactiver')+'</button><button class="btn sm ghost" data-act="newcode" data-id="'+esc(c.id)+'">Nouveau code</button><button class="btn sm ghost" data-act="renc" data-id="'+esc(c.id)+'">Permis</button><button class="btn sm dark" data-act="delc" data-id="'+esc(c.id)+'">Retirer</button></div></td></tr>'}).join('')||'<tr><td colspan="7" class="hint">Aucun membre.</td></tr>';
 }
 function tabRc(){return '<h2>Recrutement</h2><p class="hint">Candidatures envoyées depuis la page Recrutement de cet appareil. Accepter une candidature crée une fiche dans l\'équipe.</p><div class="apps mt" id="tb"></div>'}
 function fillRc(){
@@ -906,7 +909,7 @@ function tabCt(){
 }
 function tabSt(){
   var json=JSON.stringify(S);
-  return '<h2>Réglages</h2><p class="hint">Les données vivent dans le navigateur de cet appareil. Utilise la sauvegarde pour les déplacer vers un autre appareil.</p><div class="cols2 mt"><div class="box"><h3>Sauvegarde</h3><div class="field"><label for="s-out">Contenu à copier</label><textarea id="s-out" class="mono" readonly>'+esc(json)+'</textarea></div><p style="margin:12px 0 0"><button class="btn" data-act="copyall">Copier la sauvegarde</button></p></div><div class="box"><h3>Restaurer</h3><div class="field"><label for="s-in">Colle une sauvegarde</label><textarea id="s-in" class="mono"></textarea></div><p class="err" id="err-st" role="alert"></p><p style="margin:0"><button class="btn" data-act="import">Restaurer</button></p></div></div><div class="box mt"><h3>Données d\'exemple</h3><p class="hint">Marquées « démo » dans les tableaux. Elles remplissent le tableau de bord.</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="rmdemo">Supprimer les données d\'exemple</button><button class="btn ghost" data-act="seed">Recharger les données d\'exemple</button></p></div><div class="box mt"><h3>Catalogue</h3><p class="hint">Remet lieux, véhicules, gammes, tarifs, fidélité et textes à leurs valeurs d\'origine. Les réservations et membres ne changent pas.</p><p style="margin:12px 0 0"><button class="btn ghost" data-act="rescfg">Réinitialiser le catalogue</button></p></div><div class="box mt"><h3>Tout effacer</h3><p class="hint">Supprime réservations, membres, équipe, candidatures et catalogue personnalisé de cet appareil.</p><p style="margin:12px 0 0"><button class="btn dark" data-act="reset">Tout effacer</button></p></div>';
+  return '<h2>Réglages</h2><p class="hint">Les données vivent dans le navigateur de cet appareil. Utilise la sauvegarde pour les déplacer vers un autre appareil.</p><div class="box mt"><h3>Accès entreprise</h3><p class="hint" style="margin-bottom:10px">Change le code de l\'espace entreprise ou verrouille-le tout de suite.</p><div class="frm"><div class="field"><label for="e-new1">Nouveau code</label><input id="e-new1" type="password" autocomplete="off"></div><div class="field"><label for="e-new2">Confirme</label><input id="e-new2" type="password" autocomplete="off"></div><button class="btn" data-act="echg" type="button">Changer</button><button class="btn ghost" data-act="elock" type="button">Verrouiller</button></div><p class="err" id="err-ec" role="alert"></p></div><div class="cols2 mt"><div class="box"><h3>Sauvegarde</h3><div class="field"><label for="s-out">Contenu à copier</label><textarea id="s-out" class="mono" readonly>'+esc(json)+'</textarea></div><p style="margin:12px 0 0"><button class="btn" data-act="copyall">Copier la sauvegarde</button></p></div><div class="box"><h3>Restaurer</h3><div class="field"><label for="s-in">Colle une sauvegarde</label><textarea id="s-in" class="mono"></textarea></div><p class="err" id="err-st" role="alert"></p><p style="margin:0"><button class="btn" data-act="import">Restaurer</button></p></div></div><div class="box mt"><h3>Données d\'exemple</h3><p class="hint">Marquées « démo » dans les tableaux. Elles remplissent le tableau de bord.</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="rmdemo">Supprimer les données d\'exemple</button><button class="btn ghost" data-act="seed">Recharger les données d\'exemple</button></p></div><div class="box mt"><h3>Catalogue</h3><p class="hint">Remet lieux, véhicules, gammes, tarifs, fidélité et textes à leurs valeurs d\'origine. Les réservations et membres ne changent pas.</p><p style="margin:12px 0 0"><button class="btn ghost" data-act="rescfg">Réinitialiser le catalogue</button></p></div><div class="box mt"><h3>Tout effacer</h3><p class="hint">Supprime réservations, membres, équipe, candidatures et catalogue personnalisé de cet appareil.</p><p style="margin:12px 0 0"><button class="btn dark" data-act="reset">Tout effacer</button></p></div>';
 }
 var TABS={ov:[tabOv,null],fl:[tabFl,fillFl],rs:[tabRs,fillRs],mb:[tabMb,fillMb],cr:[tabCr,fillCr],rc:[tabRc,fillRc],av:[tabAv,null],cm:[tabCm,null],de:[tabDe,null],ft:[tabFt,null],cb:[tabCb,null],fd:[tabFd,null],ct:[tabCt,null],st:[tabSt,null]};
 function renderTab(){var t=TABS[ET];renderSide();$('#e-main').innerHTML=t[0]();if(t[1])t[1]()}
@@ -1032,7 +1035,7 @@ document.addEventListener('submit',function(e){
   }
   if(f==='ef-member'){var mm=addMember($('#em-name').value.trim(),$('#em-disc').value.trim());$('#em-name').value='';toast('Carte émise : '+mm.id);fillMb()}
   if(f==='ef-credit'){var q=S.members.filter(function(x){return x.id===$('#ec-m').value})[0],n2=parseInt($('#ec-n').value,10);if(q&&n2){credit(q,n2,$('#ec-r').value||'Crédit entreprise');save();updateChip();renderLoyalty();fillMb();toast(num(n2)+' points crédités à '+q.name+'.')}}
-  if(f==='ef-crew'){S.crew.push({id:'c'+Date.now(),name:$('#ew-name').value.trim(),role:$('#ew-role').value,rank:$('#ew-rank').value.trim()||'Recrue',lic:'Valide',st:'Actif'});save();$('#ew-name').value='';fillCr()}
+  if(f==='ef-crew'){S.crew.push({id:'c'+Date.now(),name:$('#ew-name').value.trim(),role:$('#ew-role').value,rank:$('#ew-rank').value.trim()||'Recrue',lic:'Valide',st:'Actif',code:String(1000+Math.floor(Math.random()*9000))});save();$('#ew-name').value='';fillCr()}
   if(f==='ef-airport'){
     var c=$('#na-c').value.trim().toUpperCase(),city=$('#na-city').value.trim();
     if(!/^[A-Z0-9]{2,4}$/.test(c)){$('#err-a').textContent='Le code contient 2 à 4 lettres ou chiffres.';return}
@@ -1071,12 +1074,12 @@ function rideCard(b,mode){
 }
 function dHead(me){
   var cur=location.hash.slice(1)==='d-stats'?'d-stats':'chauffeur';
-  return '<div class="dh"><div><small>Espace chauffeur</small><h1>'+esc(me)+'</h1></div><button class="btn ghost sm" style="background:#fff" data-act="dlogout">Changer de chauffeur</button></div><div class="dtabs"><a href="#chauffeur"'+(cur==='chauffeur'?' aria-current="page"':'')+'>Courses</a><a href="#d-stats"'+(cur==='d-stats'?' aria-current="page"':'')+'>Mes stats</a></div>';
+  return '<div class="dh"><div><small>Espace chauffeur</small><h1>'+esc(me)+'</h1></div><button class="btn ghost sm" style="background:#fff" data-act="dlogout">Se déconnecter</button></div><div class="dtabs"><a href="#chauffeur"'+(cur==='chauffeur'?' aria-current="page"':'')+'>Courses</a><a href="#d-stats"'+(cur==='d-stats'?' aria-current="page"':'')+'>Mes stats</a></div>';
 }
 function renderDriver(){
   var el=$('#d-main'),names=drivers();
   if(!S.driver||names.indexOf(S.driver)<0){
-    el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Qui es-tu ?</h1></div></div><form class="box" id="f-drv" style="margin-top:16px"><div class="field"><label for="d-who">Ton nom</label><select id="d-who">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></div><p class="hint" style="margin:10px 0 14px">La liste vient de l\'équipe, côté entreprise : poste Chauffeur, statut Actif.</p><button class="btn" type="submit" style="width:100%">Entrer</button></form>';
+    el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Qui es-tu ?</h1></div></div><form class="box" id="f-drv" style="margin-top:16px"><div class="field"><label for="d-who">Ton nom</label><select id="d-who">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></div><div class="field" style="margin-top:12px"><label for="d-code">Ton code</label><input id="d-code" type="password" inputmode="numeric" autocomplete="off" required></div><p class="hint" style="margin:10px 0 14px">Ton code est donné par l\'entreprise.</p><p class="err" id="err-d" role="alert"></p><button class="btn" type="submit" style="width:100%">Entrer</button></form>';
     return;
   }
   var me=S.driver,h=dHead(me),route_=location.hash.slice(1);
@@ -1101,7 +1104,7 @@ act.dtake=function(b){var x=bk(b.dataset.r);if(!x||!isPool(x)){toast('Course dé
 act.drel=function(b){var x=bk(b.dataset.r);if(!x)return;x.acc=false;save();board();renderDriver();toast('Course rendue.')};
 act.dstep=function(b){var x=bk(b.dataset.r);if(!x)return;x.st=b.dataset.s;if(x.st==='terminée')x.done=Date.now();save();board();renderDriver();toast(x.st==='terminée'?'Course terminée. Le client peut te noter.':'Statut mis à jour.')};
 act.dlogout=function(){S.driver=null;save();renderDriver()};
-document.addEventListener('submit',function(e){if(e.target.id==='f-drv'){e.preventDefault();S.driver=$('#d-who').value;save();renderDriver()}});
+
 
 /* Avis côté client */
 var rateVal=0;
@@ -1165,6 +1168,37 @@ function tabCm(){
   var tiers=C.tiers.map(function(t,i){var p='cfg.comm.tiers.'+i;return '<tr><td data-label="Palier">'+inp(p+'.n',t.n,{label:'Palier'})+'</td><td data-label="Courses par semaine">'+inp(p+'.rides',t.rides,{t:'num',min:0,step:1,label:'Courses minimum'})+'</td><td data-label="Note minimum">'+inp(p+'.avg',t.avg,{t:'num',min:0,step:.1,label:'Note minimum'})+'</td><td data-label="Réduction (points)">'+inp(p+'.cut',t.cut,{t:'num',min:0,step:1,label:'Réduction en points'})+'</td></tr>'}).join('');
   return '<h2>Commission</h2><p class="hint">L\'entreprise prélève un pourcentage sur le chiffre des courses terminées. Chaque chauffeur voit ce qu\'il doit payer à la fin de la semaine.</p><div class="box mt"><div class="frm"><div class="field"><label>Commission de base (%)</label>'+inp('cfg.comm.rate',C.rate,{t:'num',min:0,step:1,label:'Commission de base'})+'</div><div class="field"><label>Durée de la récompense (semaines)</label>'+inp('cfg.comm.weeks',C.weeks,{t:'num',min:1,step:1,label:'Durée de la récompense'})+'</div></div></div><div class="box mt"><h3 style="margin:0 0 6px">Paliers de récompense</h3><p class="hint" style="margin-bottom:10px">Si un chauffeur atteint un palier pendant une semaine, sa commission baisse du nombre de points indiqué pendant les semaines suivantes.</p><div class="tscroll"><table class="ttl"><thead><tr><th>Palier</th><th>Courses par semaine</th><th>Note minimum</th><th>Réduction (points)</th></tr></thead><tbody>'+tiers+'</tbody></table></div></div><div class="box mt"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h3 style="margin:0">Semaine du '+sd(wk)+' au '+sd(addDays(wk,6))+'</h3><div style="display:flex;gap:6px"><button class="btn sm ghost" data-act="cmwk" data-d="-1">← Précédente</button><button class="btn sm ghost" data-act="cmwk" data-d="1"'+(cmOff>=0?' disabled':'')+'>Suivante →</button></div></div><div class="kpis" style="margin:0 0 14px"><div class="kpi"><small>Chiffre des chauffeurs</small><b>'+money(tr)+'</b></div><div class="kpi"><small>Commission due</small><b>'+money(td)+'</b></div><div class="kpi"><small>Déjà encaissée</small><b>'+money(tp)+'</b></div><div class="kpi"><small>Reste à encaisser</small><b>'+money(td-tp)+'</b></div></div><div class="tscroll"><table class="ttl"><thead><tr><th>Chauffeur</th><th>Courses</th><th>Note</th><th>Chiffre</th><th>Taux</th><th>Commission</th><th>Statut</th></tr></thead><tbody>'+rows+'</tbody></table></div></div>';
 }
+
+/* ===== Codes d'accès ===== */
+function ch(str,seed){var h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(var i=0;i<str.length;i++){var c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (h2>>>0).toString(16)+(h1>>>0).toString(16)}
+function hcode(c){return ch('onyx|'+c,7)+ch(c+'|salt',13)}
+var eMem=false,fails=0,lockUntil=0;
+function eUnlocked(){try{if(sessionStorage.getItem('onyx.e')==='1')return true}catch(e){}return eMem}
+function eSet(v){eMem=v;try{if(v)sessionStorage.setItem('onyx.e','1');else sessionStorage.removeItem('onyx.e')}catch(e){}}
+function ensureCodes(){var ch2=false;S.crew.forEach(function(c){if(!c.code){c.code=String(1000+Math.floor(Math.random()*9000));ch2=true}});if(ch2)save()}
+ensureCodes();
+function renderLock(){
+  $('#space-e .app').classList.add('lk');
+  var first=!S.ecode;
+  $('#e-main').innerHTML='<form class="box lockc" id="f-lock"><h2>'+(first?'Crée ton code entreprise':'Espace entreprise')+'</h2><p class="hint">'+(first?'Ce code protège l\'espace entreprise sur cet appareil. Choisis-en un d\'au moins 4 caractères et garde-le.':'Entre le code entreprise pour continuer.')+'</p><div class="field"><label for="l-code">Code</label><input id="l-code" type="password" inputmode="text" autocomplete="off" required></div>'+(first?'<div class="field"><label for="l-code2">Confirme le code</label><input id="l-code2" type="password" autocomplete="off" required></div>':'')+'<p class="err" id="err-l" role="alert"></p><button class="btn" type="submit" style="width:100%">'+(first?'Enregistrer le code':'Entrer')+'</button></form>';
+  setTimeout(function(){var i=$('#l-code');if(i)i.focus()},50);
+}
+document.addEventListener('submit',function(e){
+  if(e.target.id==='f-lock'){
+    e.preventDefault();var v=$('#l-code').value,er=$('#err-l');
+    if(!S.ecode){if(v.length<4){er.textContent='4 caractères minimum.';return}if(v!==$('#l-code2').value){er.textContent='Les deux codes sont différents.';return}S.ecode=hcode(v);save();eSet(true);route();return}
+    if(Date.now()<lockUntil){er.textContent='Trop d\'essais. Attends '+Math.ceil((lockUntil-Date.now())/1000)+' secondes.';return}
+    if(hcode(v)===S.ecode){fails=0;eSet(true);route()}else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;er.textContent='Trop d\'essais. Attends 30 secondes.'}else er.textContent='Code incorrect.'}
+  }
+  if(e.target.id==='f-drv'){
+    e.preventDefault();var n=$('#d-who').value,c=S.crew.filter(function(x){return x.name===n})[0],er2=$('#err-d');
+    if(Date.now()<lockUntil){er2.textContent='Trop d\'essais. Attends un moment.';return}
+    if(c&&c.code&&String($('#d-code').value).trim()===String(c.code)){fails=0;S.driver=n;save();renderDriver()}else{fails++;if(fails>=5){lockUntil=Date.now()+30000;fails=0;er2.textContent='Trop d\'essais. Attends 30 secondes.'}else er2.textContent='Code incorrect.'}
+  }
+},true);
+act.elock=function(){eSet(false);route()};
+act.echg=function(){var a=$('#e-new1').value,b=$('#e-new2').value,er=$('#err-ec');if(a.length<4){er.textContent='4 caractères minimum.';return}if(a!==b){er.textContent='Les deux codes sont différents.';return}S.ecode=hcode(a);save();toast('Code entreprise changé.');$('#e-new1').value='';$('#e-new2').value='';er.textContent=''};
+act.newcode=function(b){var c=S.crew.filter(function(x){return x.id===b.dataset.id})[0];if(c){c.code=String(1000+Math.floor(Math.random()*9000));save();if(S.driver===c.name){S.driver=null;save()}refresh()}};
 seedRates();
 
 /* Routage par hash : une page à la fois */
@@ -1175,7 +1209,8 @@ function route(){
   document.body.dataset.space=ent?'e':drv?'d':'c';$('#nav-c').classList.remove('open');
   $('#space-c').hidden=ent||drv;$('#space-e').hidden=!ent;$('#space-d').hidden=!drv;$('#nav-c').style.display=(ent||drv)?'none':'';$('#sw-d').setAttribute('aria-current',drv);
   $('#sw-c').setAttribute('aria-current',!ent&&!drv);$('#sw-e').setAttribute('aria-current',ent);
-  if(ent){ET=EM[h];renderTab()}
+  $('#space-e .app').classList.remove('lk');
+  if(ent){if(eUnlocked()){ET=EM[h];renderTab()}else renderLock()}
   else if(drv){renderDriver();$$('#tabbar-d a').forEach(function(a){if(a.dataset.pg===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   else{
     var p=CP.indexOf(h)>-1?h:'accueil';
