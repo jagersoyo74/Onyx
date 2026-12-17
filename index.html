@@ -172,7 +172,7 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 .board .pill.ok{background:#173a26;color:#7ee2a3}.board .pill.go{background:#4a3a10;color:#ffd770}.board .pill.late{background:#4a1520;color:#ff8a9e}.board .pill.chk{background:#1f2c46;color:#9cc2ff}.board .pill.mute{background:#272219;color:#b9ac96}
 </style>
 <section class="page" id="pg-suivi">
-  <div class="pg-h"><div class="wrap"><span class="eyebrow" id="dep-eb">En direct</span><h1>Suivi des courses</h1><p>Tes courses du jour et de demain, mises à jour avec l'heure de ton appareil. Tu ne vois que les tiennes. Un retard ou une annulation décidé côté entreprise apparaît ici.</p></div></div>
+  <div class="pg-h"><div class="wrap"><span class="eyebrow" id="dep-eb">En direct</span><h1>Suivi des courses</h1><p>Tes courses en cours et à venir, mises à jour avec l'heure de ton appareil. Tu ne vois que les tiennes. Un retard ou une annulation décidé côté entreprise apparaît ici.</p></div></div>
   <div class="wrap sec"><div class="board">
     <div class="bar"><b id="clock">--:--</b><div class="field" style="flex-direction:row;align-items:center;gap:10px"><label for="flt" style="color:#b9ac96">Filtrer</label><input id="flt" placeholder="Course, lieu ou chauffeur" autocomplete="off"></div></div>
     <div class="tw"><table><thead><tr><th>Prise en charge</th><th>Course</th><th>Trajet</th><th>Chauffeur</th><th>Statut</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -777,7 +777,7 @@ function rideStatus(r){
 function boardList(own){
   var n=nowMin(),t0=today(),out=[];
   S.bookings.forEach(function(b){
-    if(b.st==='annulé'||(own&&b.demo))return;
+    if(b.st==='annulé'||(own&&(b.demo||b.st==='terminée')))return;
     var di=b.date===t0?0:b.date===addDays(t0,1)?1:-1;if(di<0)return;
     var o=S.ov[b.key],dl=(o&&o.delay)||0,abs=di*1440+b.dep+dl,dur=b.arr-b.dep;
     if(abs+dur<n-30)return;
@@ -792,7 +792,7 @@ function board(){
     var b=r.b,s=rideStatus(r);
     h+='<tr><td class="h">'+hm(r.abs)+(r.di?' <small style="color:#b9ac96;font-family:var(--ff)">demain</small>':'')+'</td><td>'+esc(b.no)+'</td><td>'+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'</td><td>'+esc(b.drv)+' <span style="color:#b9ac96">· '+esc(b.ac)+'</span></td><td><span class="pill '+s[0]+'">'+s[1]+'</span></td></tr>';
   });
-  $('#rows').innerHTML=h||'<tr><td colspan="5" style="color:#b9ac96">'+(q?'Aucune course ne correspond.':'Tu n\'as aucune course aujourd\'hui ni demain. Réserve ta course pour la suivre ici.')+'</td></tr>';
+  $('#rows').innerHTML=h||'<tr><td colspan="5" style="color:#b9ac96">'+(q?'Aucune course ne correspond.':'Tu n\'as aucune course en cours. Réserve ta course pour la suivre ici.')+'</td></tr>';
 }
 
 /* Ciel */
