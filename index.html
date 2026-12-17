@@ -1056,7 +1056,7 @@ function seed(){
   }
   S.seeded=true;save();
 }
-if(!S.seeded)seed();
+if(!S.clean1){S.clean1=1;S.seeded=true;['members','crew','apps','bookings','flights'].forEach(function(k){S[k]=(S[k]||[]).filter(function(x){return !x.demo})});if(S.me&&!S.members.some(function(m){return m.id===S.me}))S.me=null;save()}
 
 /* Actions */
 var TPL={fleet:function(){return {n:'Nouveau véhicule',m:'Modèle',role:'Berline',seats:'3 passagers',range:'Ville',s:80,cap:3,maxD:5.5,classes:[0,1,2]}},rewards:function(){return {id:'r'+Date.now(),n:'Nouvelle récompense',c:1000}},jobs:function(){return {n:'Nouveau poste',d:'Description du poste.'}}};
@@ -1201,6 +1201,8 @@ function dHead(me){
 }
 function renderDriver(){
   var el=$('#d-main'),names=drivers();
+  var real=S.crew.some(function(c){return c.role===S.cfg.jobs[0].n&&c.st==='Actif'});
+  if(!real){el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Aucun chauffeur</h1></div></div><div class="box" style="margin-top:16px"><p class="hint">Aucun chauffeur n\'est enregistré. L\'entreprise doit en ajouter dans son espace, onglet Chauffeurs, puis te donner ton code.</p></div>';return}
   if(!S.driver||names.indexOf(S.driver)<0){
     el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Qui es-tu ?</h1></div></div><form class="box" id="f-drv" style="margin-top:16px"><div class="field"><label for="d-who">Ton nom</label><select id="d-who">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></div><div class="field" style="margin-top:12px"><label for="d-code">Ton code</label><input id="d-code" type="password" inputmode="numeric" autocomplete="off" required></div><p class="hint" style="margin:10px 0 14px">Ton code est donné par l\'entreprise.</p><p class="err" id="err-d" role="alert"></p><button class="btn" type="submit" style="width:100%">Entrer</button></form>';
     return;
