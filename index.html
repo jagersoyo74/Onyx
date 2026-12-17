@@ -63,7 +63,7 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#accueil" aria-label="Accueil"><b data-brand="name">ONYX</b><small data-brand="tag">PRIVATE CHAUFFEUR</small></a>
-  <div class="seg" role="navigation" aria-label="Espaces"><a href="#accueil" id="sw-c" aria-current="true">Clients</a><a href="#entreprise" id="sw-e" aria-current="false">Entreprise</a></div>
+  <div class="seg" role="navigation" aria-label="Espaces"><a href="#accueil" id="sw-c" aria-current="true">Clients</a><a href="#chauffeur" id="sw-d" aria-current="false">Chauffeur</a><a href="#entreprise" id="sw-e" aria-current="false">Entreprise</a></div>
   <nav id="nav-c" aria-label="Pages clients"><a href="#accueil" data-pg="accueil">Réserver</a><a href="#lieux" data-pg="lieux">Lieux</a><a href="#suivi" data-pg="suivi">Suivi</a><a href="#gammes" data-pg="gammes">Gammes</a><a href="#vehicules" data-pg="vehicules">Véhicules</a><a href="#cercle" data-pg="cercle">Cercle</a><a href="#mes-courses" data-pg="mes-courses">Mes courses</a><a href="#recrutement" data-pg="recrutement">Recrutement</a></nav>
   <a class="chip-m" id="chip" href="#cercle" aria-label="Cercle Onyx"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6.500 14.500h4"/></svg><span id="chip-t">Rejoindre le Cercle</span></a>
   <button class="menu-b" id="menu" type="button" aria-expanded="false">Menu</button>
@@ -358,6 +358,10 @@ header.top nav a[aria-current=page]{color:var(--red);background:#f6efe0}
 textarea.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;min-height:130px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
 </style>
+<div id="space-d" hidden>
+  <div class="wrap dwrap"><div id="d-main"></div></div>
+</div>
+
 <div id="space-e" hidden>
   <div class="app">
     <aside class="side" id="side" aria-label="Espace entreprise"></aside>
@@ -391,6 +395,11 @@ footer .brand{color:var(--gold)}footer .brand small{color:#b9ac96}
 .tabbar a[aria-current=page]{color:var(--red);background:#f6efe0}
 @media (max-width:820px){body[data-space=c] .tabbar{display:grid}body[data-space=c]{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.menu-b{display:none!important}}
 </style>
+<nav class="tabbar tabbar-d" id="tabbar-d" aria-label="Navigation chauffeur">
+  <a href="#chauffeur" data-pg="chauffeur"><svg class="f" viewBox="0 0 24 24"><use href="#car"/></svg><span>Courses</span></a>
+  <a href="#d-stats" data-pg="d-stats"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Mes stats</span></a>
+  <a href="#accueil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>Clients</span></a>
+</nav>
 <nav class="tabbar" id="tabbar" aria-label="Navigation rapide">
   <a href="#accueil" data-pg="accueil"><svg class="f" viewBox="0 0 24 24"><use href="#car"/></svg><span>Réserver</span></a>
   <a href="#suivi" data-pg="suivi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Suivi</span></a>
@@ -421,6 +430,36 @@ footer .brand{color:var(--gold)}footer .brand small{color:#b9ac96}
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Détail"><div class="dlg" id="dlg"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<style>
+/* Corrections champs date et heure (iPhone) */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:46px;text-align:left;line-height:1.2}
+input[type=date]::-webkit-date-and-time-value,input[type=time]::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
+.frm>*,.book .field,.book .grid>*{min-width:0}
+/* Espace chauffeur */
+.dwrap{padding-top:26px;padding-bottom:60px;max-width:900px}
+.dh{background:linear-gradient(135deg,#0d0d10,#2c2415);color:#fff;border-radius:22px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.dh h1{margin:0;font-family:var(--fd);font-size:26px}.dh small{color:#d9b46a;letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:11px}
+.dtabs{display:flex;gap:6px;margin:16px 0}
+.dtabs a{padding:10px 16px;border-radius:12px;background:#ece8e3;color:var(--muted);text-decoration:none;font-weight:800;font-size:14px}
+.dtabs a[aria-current=page]{background:var(--ink);color:#fff}
+.dh2{font-family:var(--fd);font-size:19px;margin:24px 0 10px}
+.rc{background:#fff;border-radius:18px;padding:16px;display:grid;gap:10px;margin-bottom:12px}
+.rc .top2{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.rc .big2{font-family:var(--fd);font-weight:700;font-size:18px}
+.rc .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.rc .acts2{display:flex;gap:8px;flex-wrap:wrap}
+.rc .acts2 .btn{flex:1;min-width:130px}
+.stars{display:inline-flex;gap:2px;color:#d9b46a;font-size:18px;letter-spacing:1px;line-height:1}
+.stars i{font-style:normal;color:#d8d2c8}.stars i.on{color:#c9962b}
+.rbar{display:grid;grid-template-columns:34px 1fr 34px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.rbar div{height:10px;background:#ece8e3;border-radius:99px;overflow:hidden}.rbar div i{display:block;height:100%;background:#c9962b;border-radius:99px}
+.rev{border-top:1px solid #f0ece4;padding:12px 0;display:grid;gap:4px;font-size:14px}.rev:first-child{border-top:0}
+.rate-in{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.rate-in button{border:0;background:none;font-size:38px;line-height:1;color:#d8d2c8;cursor:pointer;padding:2px 4px;-webkit-tap-highlight-color:transparent}
+.rate-in button.on{color:#c9962b}
+.tabbar-d{display:none}
+@media (max-width:820px){body[data-space=d] .tabbar-d{display:grid;grid-template-columns:repeat(3,1fr)}body[data-space=d]{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.dtabs{display:none}}
+</style>
 <style>
 /* Adaptation téléphone, tablette et ordinateur */
 .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
@@ -703,7 +742,7 @@ function openBook(x,pax){
     if(pax>capOf(x.ac)){$('#err-b').textContent='Ce véhicule n\'a pas assez de places.';return}
     if(S.ov[x.key]&&S.ov[x.key].s==='cancelled'){$('#err-b').textContent='Cette course vient d\'être annulée.';return}
     var mm=me(),earn=mm?Math.round(x.price*RATE[x.cls]*(1+TIERS[tierIdx(mm.tm)].bonus)):0;
-    var b={ref:'VC'+rid(5),key:x.key,no:x.no,from:x.from,to:x.to,date:x.date,dep:x.dep,arr:x.arr,cls:x.cls,ac:x.ac,drv:x.drv,pax:ns,tel:tel,total:x.price,plate:'VLR '+(100+Math.floor(Math.random()*900)),st:'confirmé',mid:mm?mm.id:null,miles:earn,ts:Date.now()};
+    var b={ref:'VC'+rid(5),key:x.key,no:x.no,from:x.from,to:x.to,date:x.date,dep:x.dep,arr:x.arr,cls:x.cls,ac:x.ac,drv:x.drv,pax:ns,tel:tel,acc:false,total:x.price,plate:'VLR '+(100+Math.floor(Math.random()*900)),st:'confirmé',mid:mm?mm.id:null,miles:earn,ts:Date.now()};
     S.bookings.unshift(b);S.tel=tel;if(mm)mm.tel=tel;
     if(mm)credit(mm,earn,x.no+' · '+x.from+'-'+x.to);
     save();updateChip();renderLoyalty();renderMine();showPass(b,true);
@@ -714,11 +753,11 @@ function showPass(b,fresh){
   var o=S.ov[b.key],warn=o&&o.s==='cancelled'?'<p class="err">Cette course a été annulée par la compagnie.</p>':o&&o.s==='delayed'?'<p class="err" style="color:var(--warn)">Course retardée de '+o.delay+' minutes.</p>':'';
   openOv((fresh?'<h3>Réservation confirmée</h3><p class="hint">'+(b.mid?'+'+num(b.miles)+' points ajoutés à ta carte. ':'')+'Garde ta référence.</p>':'<h3>Réservation</h3>')+warn+
   '<div class="pass"><div class="hd"><span>BON DE COURSE</span><span>'+esc((CLS[b.cls]||'').toUpperCase())+'</span></div><div class="bd"><div class="big"><span>'+esc(ap(b.from).city)+'</span><svg><use href="#car"/></svg><span>'+esc(ap(b.to).city)+'</span></div><div style="grid-column:span 2"><small>Passagers</small><b>'+esc(b.pax.join(', '))+'</b></div>'+(b.tel?'<div style="grid-column:span 2"><small>Téléphone</small><b>'+esc(b.tel)+'</b></div>':'')+'<div><small>Date</small><b>'+esc(b.date)+'</b></div><div><small>Course</small><b>'+esc(b.no)+'</b></div><div><small>Prise en charge</small><b>'+hm(b.dep)+'</b></div><div><small>Arrivée prévue</small><b>'+hm(b.arr)+'</b></div><div><small>Chauffeur</small><b>'+esc(b.drv)+'</b></div><div><small>Véhicule · plaque</small><b>'+esc(b.ac)+' · '+esc(b.plate)+'</b></div><div><small>Référence</small><b>'+esc(b.ref)+'</b></div><div><small>Statut</small><b>'+esc(b.st)+'</b></div>'+(b.mid?'<div style="grid-column:span 2"><small>Carte du Cercle</small><b>'+esc(b.mid)+'</b></div>':'')+'</div><div class="bars" aria-hidden="true"></div></div>'+
-  '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" type="button" data-act="cpbk" data-r="'+esc(b.ref)+'">Copier le bon</button>'+(b.st==='annulé'?'':'<button class="btn ghost" type="button" data-act="cxbk" data-r="'+esc(b.ref)+'">Annuler la réservation</button>')+'</div>');
+  reviewBlock(b)+'<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn" type="button" data-act="cpbk" data-r="'+esc(b.ref)+'">Copier le bon</button>'+(b.st==='annulé'?'':'<button class="btn ghost" type="button" data-act="cxbk" data-r="'+esc(b.ref)+'">Annuler la réservation</button>')+'</div>');
 }
 var bk=function(r){for(var i=0;i<S.bookings.length;i++)if(S.bookings[i].ref===r)return S.bookings[i]};
 function renderMine(){
-  var h='';S.bookings.filter(function(b){return !b.demo}).forEach(function(b){h+='<button class="li" style="border:0;width:100%;cursor:pointer;text-align:left" type="button" data-act="openbk" data-r="'+esc(b.ref)+'"><span><b>'+esc(b.ref)+'</b> · '+esc(ap(b.from).city)+' vers '+esc(ap(b.to).city)+'</span><span class="hint">'+esc(b.date)+' · '+hm(b.dep)+' · '+esc(b.st)+'</span></button>'});
+  var h='';S.bookings.filter(function(b){return !b.demo}).forEach(function(b){h+='<button class="li" style="border:0;width:100%;cursor:pointer;text-align:left" type="button" data-act="openbk" data-r="'+esc(b.ref)+'"><span><b>'+esc(b.ref)+'</b> · '+esc(ap(b.from).city)+' vers '+esc(ap(b.to).city)+'</span><span class="hint">'+esc(b.date)+' · '+hm(b.dep)+' · '+esc(b.st)+(b.st==='terminée'&&!b.rate?' · <b style="color:var(--red)">Noter ★</b>':b.rate?' · '+b.rate+'★':'')+'</span></button>'});
   $('#mine').innerHTML=h||'<p class="hint">Aucune réservation sur cet appareil.</p>';
 }
 
@@ -767,7 +806,7 @@ function board(){
 
 /* ===== Espace entreprise ===== */
 var ET='ov';
-var ENAV=[['Exploitation',[['e-apercu','ov','Aperçu'],['e-courses','fl','Courses'],['e-reservations','rs','Réservations'],['e-membres','mb','Membres du Cercle'],['e-chauffeurs','cr','Chauffeurs'],['e-recrutement','rc','Recrutement']]],['Catalogue',[['e-lieux','de','Lieux'],['e-vehicules','ft','Véhicules'],['e-gammes','cb','Gammes et tarifs'],['e-cercle','fd','Cercle Onyx']]],['Site',[['e-contenu','ct','Contenu et annonces'],['e-reglages','st','Réglages']]]];
+var ENAV=[['Exploitation',[['e-apercu','ov','Aperçu'],['e-courses','fl','Courses'],['e-reservations','rs','Réservations'],['e-membres','mb','Membres du Cercle'],['e-avis','av','Avis et notes'],['e-chauffeurs','cr','Chauffeurs'],['e-recrutement','rc','Recrutement']]],['Catalogue',[['e-lieux','de','Lieux'],['e-vehicules','ft','Véhicules'],['e-gammes','cb','Gammes et tarifs'],['e-cercle','fd','Cercle Onyx']]],['Site',[['e-contenu','ct','Contenu et annonces'],['e-reglages','st','Réglages']]]];
 function renderSide(){
   var n=S.apps.filter(function(a){return a.st==='Nouveau'}).length;
   $('#side').innerHTML=ENAV.map(function(g){return '<h4>'+g[0]+'</h4>'+g[1].map(function(x){return '<a href="#'+x[0]+'"'+(x[1]===ET?' aria-current="page"':'')+'>'+x[2]+(x[1]==='rc'&&n?'<span class="bdg">'+n+'</span>':'')+'</a>'}).join('')}).join('');
@@ -796,7 +835,7 @@ function tabOv(){
   bad.forEach(function(k){var o=S.ov[k];al+='<div class="alert">Course '+esc(k.split('|')[0])+' '+(o.s==='cancelled'?'annulée':'retardée de '+o.delay+' min')+' : client à prévenir.</div>'});
   if(!al)al='<div class="alert ok">Rien à signaler. Toutes les courses se déroulent normalement.</div>';
   var nxt=boardList().slice(0,5).map(function(r){return '<tr><td><b>'+hm(r.abs)+'</b></td><td>'+esc(r.b.no)+'</td><td>'+esc(ap(r.b.to).city)+'</td><td>'+esc(r.b.drv)+'</td></tr>'}).join('');
-  return '<h2>Aperçu</h2><p class="hint">Calculé sur les réservations, membres et chauffeurs de cet appareil, données d\'exemple comprises.</p><div class="kpis"><div class="kpi"><small>Chiffre d\'affaires</small><b>'+money(rev)+'</b></div><div class="kpi"><small>Courses réservées</small><b>'+L.length+'</b></div><div class="kpi"><small>Passagers</small><b>'+px+'</b></div><div class="kpi"><small>Occupation moyenne</small><b>'+occ+' %</b></div><div class="kpi"><small>Membres du Cercle</small><b>'+S.members.length+'</b></div><div class="kpi"><small>Points en circulation</small><b>'+short(mil)+'</b></div></div><div class="cols2"><div class="box"><h3>Chiffre d\'affaires sur 7 jours</h3>'+svg+'</div><div class="box"><h3>À traiter</h3>'+al+'</div></div><div class="cols2 mt"><div class="box"><h3>Trajets les plus rentables</h3>'+(tops.length?tops.map(function(k){return '<div class="bar-r"><span>'+esc(k)+'</span><i><u style="width:'+Math.round(rt[k]/tm*100)+'%"></u></i><b>'+money(rt[k])+'</b></div>'}).join(''):'<p class="hint">Aucune réservation.</p>')+'</div><div class="box"><h3>Prochaines courses</h3><div class="tscroll"><table class="ttl"><thead><tr><th>Heure</th><th>Course</th><th>Vers</th><th>Chauffeur</th></tr></thead><tbody>'+(nxt||'<tr><td colspan="4" class="hint">Aucune course à venir.</td></tr>')+'</tbody></table></div></div></div>';
+  return '<h2>Aperçu</h2><p class="hint">Calculé sur les réservations, membres et chauffeurs de cet appareil, données d\'exemple comprises.</p><div class="kpis"><div class="kpi"><small>Chiffre d\'affaires</small><b>'+money(rev)+'</b></div><div class="kpi"><small>Courses réservées</small><b>'+L.length+'</b></div><div class="kpi"><small>Passagers</small><b>'+px+'</b></div><div class="kpi"><small>Occupation moyenne</small><b>'+occ+' %</b></div><div class="kpi"><small>Note moyenne</small><b>'+(function(){var r=S.bookings.filter(function(b){return b.rate});return r.length?f1(avg(r.map(function(b){return b.rate})))+' / 5':'–'})()+'</b></div><div class="kpi"><small>Membres du Cercle</small><b>'+S.members.length+'</b></div><div class="kpi"><small>Points en circulation</small><b>'+short(mil)+'</b></div></div><div class="cols2"><div class="box"><h3>Chiffre d\'affaires sur 7 jours</h3>'+svg+'</div><div class="box"><h3>À traiter</h3>'+al+'</div></div><div class="cols2 mt"><div class="box"><h3>Trajets les plus rentables</h3>'+(tops.length?tops.map(function(k){return '<div class="bar-r"><span>'+esc(k)+'</span><i><u style="width:'+Math.round(rt[k]/tm*100)+'%"></u></i><b>'+money(rt[k])+'</b></div>'}).join(''):'<p class="hint">Aucune réservation.</p>')+'</div><div class="box"><h3>Prochaines courses</h3><div class="tscroll"><table class="ttl"><thead><tr><th>Heure</th><th>Course</th><th>Vers</th><th>Chauffeur</th></tr></thead><tbody>'+(nxt||'<tr><td colspan="4" class="hint">Aucune course à venir.</td></tr>')+'</tbody></table></div></div></div>';
 }
 function aoptions(){return AP.map(function(a){return '<option value="'+esc(a.c)+'">'+esc(a.city)+'</option>'}).join('')}
 function tabFl(){
@@ -810,7 +849,7 @@ function fillFl(){
     var k=esc(b.key),o=S.ov[b.key],al=o?(o.s==='cancelled'?'<span class="pill late">Annulée</span>':'<span class="pill go">+'+o.delay+' min</span>'):'<span class="pill ok">Normal</span>';
     var dr=dv.slice();if(dr.indexOf(b.drv)<0)dr.unshift(b.drv);
     var ac=(o&&o.s==='cancelled'?'':'<button class="btn sm ghost" data-act="delay" data-k="'+k+'">+15 min</button><button class="btn sm ghost" data-act="cancelf" data-k="'+k+'">Annuler</button>')+(o?'<button class="btn sm ghost" data-act="restore" data-k="'+k+'">Rétablir</button>':'')+'<button class="btn sm dark" data-act="delbk" data-r="'+esc(b.ref)+'">Supprimer</button>';
-    return '<tr><td><b>'+hm(b.dep+((o&&o.delay)||0))+'</b></td><td>'+esc(b.no)+(b.demo?' <span class="pill mute">démo</span>':'')+'</td><td>'+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'<br><small class="hint">'+esc(b.pax.join(', '))+(b.tel?' · ☎ '+esc(b.tel):'')+'</small></td><td><select data-drv="'+esc(b.ref)+'" aria-label="Chauffeur '+esc(b.no)+'">'+dr.map(function(n){return '<option'+(n===b.drv?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td><td>'+esc(b.ac)+'</td><td><select data-bk="'+esc(b.ref)+'" aria-label="Statut '+esc(b.no)+'">'+ST.map(function(s){return '<option'+(s===b.st?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td>'+al+'</td><td><div class="acts">'+ac+'</div></td></tr>';
+    return '<tr><td><b>'+hm(b.dep+((o&&o.delay)||0))+'</b></td><td>'+esc(b.no)+(b.demo?' <span class="pill mute">démo</span>':'')+(b.acc===false?' <span class="pill go">à prendre</span>':'')+'</td><td>'+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'<br><small class="hint">'+esc(b.pax.join(', '))+(b.tel?' · ☎ '+esc(b.tel):'')+'</small></td><td><select data-drv="'+esc(b.ref)+'" aria-label="Chauffeur '+esc(b.no)+'">'+dr.map(function(n){return '<option'+(n===b.drv?' selected':'')+'>'+esc(n)+'</option>'}).join('')+'</select></td><td>'+esc(b.ac)+'</td><td><select data-bk="'+esc(b.ref)+'" aria-label="Statut '+esc(b.no)+'">'+ST.map(function(s){return '<option'+(s===b.st?' selected':'')+'>'+s+'</option>'}).join('')+'</select></td><td>'+al+'</td><td><div class="acts">'+ac+'</div></td></tr>';
   }).join('')||'<tr><td colspan="8" class="hint">Aucune course réservée ce jour.</td></tr>';
   $('#tb2').innerHTML=S.flights.map(function(f){return '<tr><td><b>'+esc(f.no)+'</b></td><td>'+esc(f.date)+'</td><td>'+hm(f.dep)+'</td><td>'+esc(ap(f.from).city)+' → '+esc(ap(f.to).city)+'</td><td>'+esc(f.ac)+'</td><td><button class="btn sm dark" data-act="delcf" data-id="'+esc(f.id)+'">Supprimer</button></td></tr>'}).join('')||'<tr><td colspan="6" class="hint">Aucune offre ajoutée.</td></tr>';
 }
@@ -868,7 +907,7 @@ function tabSt(){
   var json=JSON.stringify(S);
   return '<h2>Réglages</h2><p class="hint">Les données vivent dans le navigateur de cet appareil. Utilise la sauvegarde pour les déplacer vers un autre appareil.</p><div class="cols2 mt"><div class="box"><h3>Sauvegarde</h3><div class="field"><label for="s-out">Contenu à copier</label><textarea id="s-out" class="mono" readonly>'+esc(json)+'</textarea></div><p style="margin:12px 0 0"><button class="btn" data-act="copyall">Copier la sauvegarde</button></p></div><div class="box"><h3>Restaurer</h3><div class="field"><label for="s-in">Colle une sauvegarde</label><textarea id="s-in" class="mono"></textarea></div><p class="err" id="err-st" role="alert"></p><p style="margin:0"><button class="btn" data-act="import">Restaurer</button></p></div></div><div class="box mt"><h3>Données d\'exemple</h3><p class="hint">Marquées « démo » dans les tableaux. Elles remplissent le tableau de bord.</p><p style="margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" data-act="rmdemo">Supprimer les données d\'exemple</button><button class="btn ghost" data-act="seed">Recharger les données d\'exemple</button></p></div><div class="box mt"><h3>Catalogue</h3><p class="hint">Remet lieux, véhicules, gammes, tarifs, fidélité et textes à leurs valeurs d\'origine. Les réservations et membres ne changent pas.</p><p style="margin:12px 0 0"><button class="btn ghost" data-act="rescfg">Réinitialiser le catalogue</button></p></div><div class="box mt"><h3>Tout effacer</h3><p class="hint">Supprime réservations, membres, équipe, candidatures et catalogue personnalisé de cet appareil.</p><p style="margin:12px 0 0"><button class="btn dark" data-act="reset">Tout effacer</button></p></div>';
 }
-var TABS={ov:[tabOv,null],fl:[tabFl,fillFl],rs:[tabRs,fillRs],mb:[tabMb,fillMb],cr:[tabCr,fillCr],rc:[tabRc,fillRc],de:[tabDe,null],ft:[tabFt,null],cb:[tabCb,null],fd:[tabFd,null],ct:[tabCt,null],st:[tabSt,null]};
+var TABS={ov:[tabOv,null],fl:[tabFl,fillFl],rs:[tabRs,fillRs],mb:[tabMb,fillMb],cr:[tabCr,fillCr],rc:[tabRc,fillRc],av:[tabAv,null],de:[tabDe,null],ft:[tabFt,null],cb:[tabCb,null],fd:[tabFd,null],ct:[tabCt,null],st:[tabSt,null]};
 function renderTab(){var t=TABS[ET];renderSide();$('#e-main').innerHTML=t[0]();if(t[1])t[1]()}
 function refresh(){var t=TABS[ET];if(t[1]){t[1]();renderSide()}else renderTab()}
 function afterEdit(){applyCfg();renderBrand();renderCatalog();updateChip();board()}
@@ -960,7 +999,7 @@ function setPath(path,v){var p=path.split('.'),o=S;for(var i=0;i<p.length-1;i++)
 document.addEventListener('change',function(e){
   var t=e.target;
   if(t.dataset&&t.dataset.bk){var x=bk(t.dataset.bk);if(x){x.st=t.value;save();board();toast('Statut mis à jour.')}return}
-  if(t.dataset&&t.dataset.drv){var y=bk(t.dataset.drv);if(y){y.drv=t.value;save();board();toast('Chauffeur modifié.')}return}
+  if(t.dataset&&t.dataset.drv){var y=bk(t.dataset.drv);if(y){y.drv=t.value;y.acc=true;save();board();toast('Chauffeur modifié.')}return}
   if(t.id==='e-date'){fillFl();return}
   if(t.dataset&&t.dataset.fc){var a=t.dataset.fc.split(':'),f=S.cfg.fleet[+a[0]],k=+a[1];f.classes=(f.classes||[]).filter(function(c){return c!==k});if(t.checked)f.classes.push(k);save();afterEdit();toast('Enregistré.');return}
   if(t.dataset&&t.dataset.p){
@@ -1001,15 +1040,106 @@ document.addEventListener('submit',function(e){
   }
 });
 
+
+/* ===== Espace chauffeur, avis et statistiques ===== */
+function stars(n,big){var h='<span class="stars" aria-label="'+n+' sur 5">';for(var i=1;i<=5;i++)h+='<i'+(i<=Math.round(n)?' class="on"':'')+'>★</i>';return h+'</span>'}
+function avg(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:0}
+function f1(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function isPool(b){var o=S.ov[b.key];return !b.demo&&b.acc===false&&b.st==='confirmé'&&!(o&&o.s==='cancelled')}
+function drvStats(name){
+  var all=S.bookings.filter(function(b){return b.drv===name&&b.acc!==false&&b.st!=='annulé'});
+  var done=all.filter(function(b){return b.st==='terminée'}),rated=done.filter(function(b){return b.rate});
+  var dist=[0,0,0,0,0,0];rated.forEach(function(b){dist[b.rate]++});
+  return {all:all,done:done,rated:rated,avg:avg(rated.map(function(b){return b.rate})),rev:done.reduce(function(s,b){return s+b.total},0),dist:dist,
+    upcoming:all.filter(function(b){return b.st!=='terminée'})}
+}
+function rideCard(b,mode){
+  var o=S.ov[b.key],al=o&&o.s==='delayed'?'<span class="pill go">+'+o.delay+' min</span>':'',cx=o&&o.s==='cancelled';
+  var meta='<span>📅 '+esc(b.date)+' · '+hm(b.dep+((o&&o.delay)||0))+'</span><span>'+esc(CLS[b.cls]||'')+'</span><span>'+esc(b.ac)+'</span><span>'+b.pax.length+' passager'+(b.pax.length>1?'s':'')+'</span><span>'+money(b.total)+'</span>';
+  var who='<div class="meta"><span>👤 '+esc(b.pax.join(', '))+'</span>'+(b.tel?'<span>☎ <a href="tel:'+esc(b.tel)+'">'+esc(b.tel)+'</a></span>':'')+'</div>';
+  var ac='';
+  if(mode==='pool')ac='<button class="btn" data-act="dtake" data-r="'+esc(b.ref)+'">Prendre la course</button>';
+  else if(!cx){
+    if(b.st==='confirmé')ac='<button class="btn" data-act="dstep" data-r="'+esc(b.ref)+'" data-s="en approche">Je suis en route</button>'+(b.demo?'':'<button class="btn ghost" data-act="drel" data-r="'+esc(b.ref)+'">Rendre</button>');
+    else if(b.st==='en approche')ac='<button class="btn" data-act="dstep" data-r="'+esc(b.ref)+'" data-s="en cours">Client à bord, démarrer</button>';
+    else if(b.st==='en cours')ac='<button class="btn" data-act="dstep" data-r="'+esc(b.ref)+'" data-s="terminée">Terminer la course</button>';
+  }
+  var st=mode==='pool'?'<span class="pill go">À prendre</span>':cx?'<span class="pill late">Annulée</span>':'<span class="pill '+(b.st==='terminée'?'mute':b.st==='en cours'?'chk':b.st==='en approche'?'go':'ok')+'">'+esc(b.st)+'</span>';
+  var rv=b.st==='terminée'?(b.rate?'<div>'+stars(b.rate)+(b.cmt?' <span class="hint">« '+esc(b.cmt)+' »</span>':'')+'</div>':'<div class="hint">Pas encore noté par le client.</div>'):'';
+  return '<div class="rc"><div class="top2"><div><div class="big2">'+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'</div><small class="hint">'+esc(b.ref)+'</small></div><div>'+st+' '+al+'</div></div><div class="meta">'+meta+'</div>'+who+rv+(ac?'<div class="acts2">'+ac+'</div>':'')+'</div>';
+}
+function dHead(me){
+  var cur=location.hash.slice(1)==='d-stats'?'d-stats':'chauffeur';
+  return '<div class="dh"><div><small>Espace chauffeur</small><h1>'+esc(me)+'</h1></div><button class="btn ghost sm" style="background:#fff" data-act="dlogout">Changer de chauffeur</button></div><div class="dtabs"><a href="#chauffeur"'+(cur==='chauffeur'?' aria-current="page"':'')+'>Courses</a><a href="#d-stats"'+(cur==='d-stats'?' aria-current="page"':'')+'>Mes stats</a></div>';
+}
+function renderDriver(){
+  var el=$('#d-main'),names=drivers();
+  if(!S.driver||names.indexOf(S.driver)<0){
+    el.innerHTML='<div class="dh"><div><small>Espace chauffeur</small><h1>Qui es-tu ?</h1></div></div><form class="box" id="f-drv" style="margin-top:16px"><div class="field"><label for="d-who">Ton nom</label><select id="d-who">'+names.map(function(n){return '<option>'+esc(n)+'</option>'}).join('')+'</select></div><p class="hint" style="margin:10px 0 14px">La liste vient de l\'équipe, côté entreprise : poste Chauffeur, statut Actif.</p><button class="btn" type="submit" style="width:100%">Entrer</button></form>';
+    return;
+  }
+  var me=S.driver,h=dHead(me),route_=location.hash.slice(1);
+  if(route_==='d-stats'){
+    var st=drvStats(me),tot=st.rated.length;
+    h+='<div class="kpis"><div class="kpi"><small>Courses terminées</small><b>'+st.done.length+'</b></div><div class="kpi"><small>Note moyenne</small><b>'+(tot?f1(st.avg)+' / 5':'–')+'</b>'+(tot?stars(st.avg):'')+'</div><div class="kpi"><small>Avis reçus</small><b>'+tot+'</b></div><div class="kpi"><small>Chiffre généré</small><b>'+money(st.rev)+'</b></div><div class="kpi"><small>À venir</small><b>'+st.upcoming.length+'</b></div></div>';
+    h+='<div class="box"><h3 style="margin:0 0 6px">Répartition des notes</h3>'+[5,4,3,2,1].map(function(n){var c=st.dist[n];return '<div class="rbar"><span>'+n+' ★</span><div><i style="width:'+(tot?Math.round(c/tot*100):0)+'%"></i></div><span>'+c+'</span></div>'}).join('')+'</div>';
+    var rv=st.rated.slice().sort(function(a,b){return (b.rts||0)-(a.rts||0)}).slice(0,15);
+    h+='<h2 class="dh2">Derniers avis</h2><div class="box">'+(rv.map(function(b){return '<div class="rev"><div>'+stars(b.rate)+' <small class="hint">'+esc(b.date)+' · '+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+'</small></div>'+(b.cmt?'<div>« '+esc(b.cmt)+' »</div>':'')+'<small class="hint">'+esc(b.pax[0]||'Client')+'</small></div>'}).join('')||'<p class="hint">Aucun avis pour l\'instant. Les clients notent après chaque course terminée.</p>')+'</div>';
+  }else{
+    var pool=S.bookings.filter(isPool).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.dep-b.dep});
+    var st2=drvStats(me),t0=today();
+    var mine=st2.upcoming.filter(function(b){return b.date>=t0||b.st==='en cours'||b.st==='en approche'}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.dep-b.dep});
+    var fin=st2.done.slice().sort(function(a,b){return (b.done||0)-(a.done||0)||(a.date<b.date?1:-1)}).slice(0,5);
+    h+='<h2 class="dh2">Courses à prendre <span class="pill go">'+pool.length+'</span></h2>'+(pool.map(function(b){return rideCard(b,'pool')}).join('')||'<div class="box"><p class="hint">Aucune course en attente. Reviens dans un instant.</p></div>');
+    h+='<h2 class="dh2">Mes courses <span class="pill ok">'+mine.length+'</span></h2>'+(mine.map(function(b){return rideCard(b,'mine')}).join('')||'<div class="box"><p class="hint">Aucune course prévue. Prends-en une ci-dessus.</p></div>');
+    if(fin.length)h+='<h2 class="dh2">Dernières terminées</h2>'+fin.map(function(b){return rideCard(b,'mine')}).join('');
+  }
+  el.innerHTML=h;
+}
+act.dtake=function(b){var x=bk(b.dataset.r);if(!x||!isPool(x)){toast('Course déjà prise.');renderDriver();return}x.drv=S.driver;x.acc=true;save();board();renderDriver();toast('Course prise.')};
+act.drel=function(b){var x=bk(b.dataset.r);if(!x)return;x.acc=false;save();board();renderDriver();toast('Course rendue.')};
+act.dstep=function(b){var x=bk(b.dataset.r);if(!x)return;x.st=b.dataset.s;if(x.st==='terminée')x.done=Date.now();save();board();renderDriver();toast(x.st==='terminée'?'Course terminée. Le client peut te noter.':'Statut mis à jour.')};
+act.dlogout=function(){S.driver=null;save();renderDriver()};
+document.addEventListener('submit',function(e){if(e.target.id==='f-drv'){e.preventDefault();S.driver=$('#d-who').value;save();renderDriver()}});
+
+/* Avis côté client */
+var rateVal=0;
+function reviewBlock(b){
+  if(b.st!=='terminée')return '';
+  if(b.rate)return '<div class="box" style="margin-top:14px"><b>Ton avis</b><div style="margin:6px 0">'+stars(b.rate)+'</div>'+(b.cmt?'<p class="hint">« '+esc(b.cmt)+' »</p>':'')+'</div>';
+  rateVal=0;
+  return '<div class="box" style="margin-top:14px" id="rate-box"><b>Comment était ta course avec '+esc(b.drv)+' ?</b><div class="rate-in" id="rate-in">'+[1,2,3,4,5].map(function(n){return '<button type="button" data-act="rstar" data-n="'+n+'" aria-label="'+n+' étoile'+(n>1?'s':'')+'">★</button>'}).join('')+'</div><div class="field"><label for="r-cmt">Commentaire (facultatif)</label><textarea id="r-cmt" maxlength="240" placeholder="Ponctualité, conduite, accueil..."></textarea></div><p class="err" id="err-r" role="alert"></p><button class="btn" style="width:100%;margin-top:10px" data-act="rsend" data-r="'+esc(b.ref)+'">Envoyer mon avis</button></div>';
+}
+act.rstar=function(b){rateVal=+b.dataset.n;$$('#rate-in button').forEach(function(x){x.classList.toggle('on',+x.dataset.n<=rateVal)})};
+act.rsend=function(b){var x=bk(b.dataset.r);if(!x)return;if(!rateVal){$('#err-r').textContent='Choisis une note de 1 à 5 étoiles.';return}x.rate=rateVal;x.cmt=($('#r-cmt').value||'').trim().slice(0,240);x.rts=Date.now();save();renderMine();showPass(x,false);toast('Merci pour ton avis.');if(location.hash==='#e-avis')renderTab()};
+act.delrate=function(b){var x=bk(b.dataset.r);if(!x)return;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Confirmer';return}delete x.rate;delete x.cmt;delete x.rts;save();refresh()};
+function seedRates(){
+  if(S.rs1)return;S.rs1=1;var t0=today(),cm=['Ponctuel et très courtois.','Voiture impeccable, conduite souple.','Rien à redire.','Un peu de retard mais agréable.','Excellent service, je recommande.'];
+  S.bookings.forEach(function(b,i){if(b.demo&&b.st!=='annulé'&&b.date<=t0&&b.dep<nowMin()||b.demo&&b.date<t0){b.st='terminée';b.done=b.ts;var r=[5,5,4,5,3,4,5][i%7];b.rate=r;b.cmt=i%2?cm[i%cm.length]:'';b.rts=b.ts+36e5}});
+  save();
+}
+/* Tableau Avis côté entreprise */
+function tabAv(){
+  var rated=S.bookings.filter(function(b){return b.rate}),done=S.bookings.filter(function(b){return b.st==='terminée'});
+  var dist=[0,0,0,0,0,0];rated.forEach(function(b){dist[b.rate]++});var tot=rated.length;
+  var good=tot?Math.round((dist[4]+dist[5])/tot*100):0;
+  var names={};S.bookings.forEach(function(b){if(b.drv&&(b.st==='terminée'))names[b.drv]=1});drivers().forEach(function(n){names[n]=1});
+  var rows=Object.keys(names).map(function(n){return [n,drvStats(n)]}).sort(function(a,b){return b[1].avg-a[1].avg||b[1].done.length-a[1].done.length}).map(function(x){var q=x[1];return '<tr><td data-label="Chauffeur"><b>'+esc(x[0])+'</b></td><td data-label="Terminées">'+q.done.length+'</td><td data-label="Avis">'+q.rated.length+'</td><td data-label="Note">'+(q.rated.length?stars(q.avg)+' <b>'+f1(q.avg)+'</b>':'–')+'</td><td data-label="Chiffre">'+money(q.rev)+'</td></tr>'}).join('');
+  var last=rated.slice().sort(function(a,b){return (b.rts||0)-(a.rts||0)}).slice(0,20).map(function(b){return '<div class="rev"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span>'+stars(b.rate)+' <b>'+esc(b.drv)+'</b></span><button class="btn sm ghost" data-act="delrate" data-r="'+esc(b.ref)+'">Supprimer</button></div>'+(b.cmt?'<div>« '+esc(b.cmt)+' »</div>':'')+'<small class="hint">'+esc(b.pax[0]||'Client')+' · '+esc(b.date)+' · '+esc(ap(b.from).city)+' → '+esc(ap(b.to).city)+(b.demo?' · démo':'')+'</small></div>'}).join('');
+  return '<h2>Avis et notes</h2><p class="hint">Chaque client note sa course après qu\'elle est terminée. La note compte pour le chauffeur et pour l\'entreprise.</p><div class="kpis"><div class="kpi"><small>Note moyenne</small><b>'+(tot?f1(avg(rated.map(function(b){return b.rate})))+' / 5':'–')+'</b></div><div class="kpi"><small>Avis reçus</small><b>'+tot+'</b></div><div class="kpi"><small>Avis 4 et 5 étoiles</small><b>'+good+' %</b></div><div class="kpi"><small>Courses terminées</small><b>'+done.length+'</b></div><div class="kpi"><small>Taux de notation</small><b>'+(done.length?Math.round(tot/done.length*100):0)+' %</b></div></div><div class="box"><h3 style="margin:0 0 6px">Répartition</h3>'+[5,4,3,2,1].map(function(n){var c=dist[n];return '<div class="rbar"><span>'+n+' ★</span><div><i style="width:'+(tot?Math.round(c/tot*100):0)+'%"></i></div><span>'+c+'</span></div>'}).join('')+'</div><div class="box mt"><h3 style="margin:0 0 10px">Par chauffeur</h3><div class="tscroll"><table class="ttl"><thead><tr><th>Chauffeur</th><th>Terminées</th><th>Avis</th><th>Note</th><th>Chiffre</th></tr></thead><tbody>'+rows+'</tbody></table></div></div><div class="box mt"><h3 style="margin:0 0 6px">Derniers avis</h3>'+(last||'<p class="hint">Aucun avis pour l\'instant.</p>')+'</div>';
+}
+seedRates();
+
 /* Routage par hash : une page à la fois */
 var CP=['accueil','offres','lieux','suivi','gammes','vehicules','cercle','mes-courses','recrutement'];
 var EM={};ENAV.forEach(function(g){g[1].forEach(function(x){EM[x[0]]=x[1]})});EM.entreprise='ov';
 function route(){
-  var h=location.hash.slice(1),ent=EM[h]!=null;
-  document.body.dataset.space=ent?'e':'c';$('#nav-c').classList.remove('open');
-  $('#space-c').hidden=ent;$('#space-e').hidden=!ent;$('#nav-c').style.display=ent?'none':'';
-  $('#sw-c').setAttribute('aria-current',!ent);$('#sw-e').setAttribute('aria-current',ent);
+  var h=location.hash.slice(1),ent=EM[h]!=null,drv=(h==='chauffeur'||h==='d-stats');
+  document.body.dataset.space=ent?'e':drv?'d':'c';$('#nav-c').classList.remove('open');
+  $('#space-c').hidden=ent||drv;$('#space-e').hidden=!ent;$('#space-d').hidden=!drv;$('#nav-c').style.display=(ent||drv)?'none':'';$('#sw-d').setAttribute('aria-current',drv);
+  $('#sw-c').setAttribute('aria-current',!ent&&!drv);$('#sw-e').setAttribute('aria-current',ent);
   if(ent){ET=EM[h];renderTab()}
+  else if(drv){renderDriver();$$('#tabbar-d a').forEach(function(a){if(a.dataset.pg===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
   else{
     var p=CP.indexOf(h)>-1?h:'accueil';
     $$('.page').forEach(function(s){s.classList.toggle('on',s.id==='pg-'+p)});
