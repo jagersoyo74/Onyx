@@ -583,6 +583,11 @@ header.top{background:rgba(245,243,239,.72);-webkit-backdrop-filter:saturate(180
 .seg a{border-radius:8px;font-weight:600;font-size:13.5px;padding:7px 13px;color:var(--ink);transition:background .25s var(--sp),box-shadow .25s}
 .seg a[aria-current=true]{background:#fff;color:var(--ink);box-shadow:0 1px 1px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.12)}
 header.top .btn,header.top button{border-radius:999px}
+header.top .chip-m{flex:none;min-width:42px;aspect-ratio:1}
+.seg{position:relative;isolation:isolate}
+.seg .thumb{position:absolute;z-index:-1;top:2px;bottom:2px;left:0;width:0;border-radius:8px;background:#fff;box-shadow:0 1px 1px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.14);transition:transform .45s var(--sp),width .45s var(--sp);will-change:transform}
+.seg.ready a[aria-current=true]{background:none;box-shadow:none}
+.seg a{position:relative;transition:color .3s}
 /* boutons : pilules */
 .btn{background:var(--red);color:#fff;border-radius:999px;font-weight:600;padding:13px 24px;box-shadow:none;letter-spacing:-.01em;transition:transform .35s var(--sp),background .2s,opacity .2s}
 .btn:hover{background:var(--red-d);transform:none}
@@ -1739,6 +1744,10 @@ setInterval(function(){if(document.visibilityState!=='hidden')sbCycle()},3000);
 window.addEventListener('focus',function(){sbCycle()});
 setTimeout(sbCycle,50);
 
+(function(){var seg=document.querySelector('.seg');if(!seg)return;var th=document.createElement('i');th.className='thumb';seg.insertBefore(th,seg.firstChild);
+function mv(anim){var a=seg.querySelector('a[aria-current=true]');if(!a||!a.offsetWidth)return;if(!anim){th.style.transition='none'}th.style.width=a.offsetWidth+'px';th.style.transform='translateX('+a.offsetLeft+'px)';seg.classList.add('ready');if(!anim){void th.offsetWidth;th.style.transition=''}}
+new MutationObserver(function(){mv(true)}).observe(seg,{attributes:true,subtree:true,attributeFilter:['aria-current']});
+window.addEventListener('resize',function(){mv(false)});window.addEventListener('load',function(){mv(false)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){mv(false)});mv(false);setTimeout(function(){mv(false)},300)})();
 window.addEventListener('hashchange',route);
 
 $('#prev').onclick=function(){$('#rail').scrollBy({left:-340,behavior:'smooth'})};
