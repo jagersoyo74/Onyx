@@ -642,6 +642,25 @@ header.top .chip-m{flex:none;min-width:42px;aspect-ratio:1}
  .book{border-radius:26px;padding:18px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#okfx{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:rgba(12,11,9,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;animation:okin .25s ease forwards;cursor:pointer}
+#okfx.out{animation:okout .45s ease forwards}
+#okfx .ring{position:relative;width:132px;height:132px}
+#okfx svg{width:132px;height:132px;overflow:visible}
+#okfx .c1{fill:#1a1710;stroke:none;transform-origin:66px 66px;animation:okpop .5s cubic-bezier(.2,1.3,.4,1) both}
+#okfx .c2{fill:none;stroke:#d9b46a;stroke-width:4;stroke-linecap:round;stroke-dasharray:376;stroke-dashoffset:376;transform:rotate(-90deg);transform-origin:66px 66px;animation:okdraw .7s .15s cubic-bezier(.65,0,.35,1) forwards}
+#okfx .ck{fill:none;stroke:#d9b46a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:okdraw .4s .75s cubic-bezier(.65,0,.35,1) forwards}
+#okfx .pulse{position:absolute;inset:0;border-radius:50%;border:2px solid #d9b46a;opacity:0;animation:okpulse .9s 1s ease-out forwards}
+#okfx i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#d9b46a;opacity:0;animation:okdot .9s 1s cubic-bezier(.1,.7,.3,1) forwards}
+#okfx b{font:700 22px/1.2 -apple-system,'SF Pro Display',Inter,system-ui,sans-serif;color:#f5f0e4;letter-spacing:-.02em;opacity:0;transform:translateY(8px);animation:oktx .5s 1s ease forwards}
+#okfx small{font:500 14px/1.3 -apple-system,Inter,system-ui,sans-serif;color:#d9b46acc;opacity:0;animation:oktx .5s 1.15s ease forwards;margin-top:-10px}
+@keyframes okin{to{opacity:1}}@keyframes okout{to{opacity:0}}
+@keyframes okpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes okdraw{to{stroke-dashoffset:0}}
+@keyframes okpulse{from{opacity:.7;transform:scale(1)}to{opacity:0;transform:scale(1.9)}}
+@keyframes okdot{0%{opacity:1;transform:rotate(var(--a)) translateX(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.3)}}
+@keyframes oktx{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#okfx *{animation-duration:.01s!important;animation-delay:0s!important}}
 </style>
 <script>
 (function(){
@@ -944,7 +963,18 @@ function openBook(x,pax){
   };
 }
 function passText(b){var A=ap(b.from),B=ap(b.to);return S.cfg.brand.name+' '+S.cfg.brand.tag+'\nRéférence : '+b.ref+'\nCourse '+b.no+' · '+A.city+' vers '+B.city+'\n'+b.date+' · prise en charge '+hm(b.dep)+' · arrivée '+hm(b.arr)+'\nGamme : '+(CLS[b.cls]||'')+' · '+b.ac+' · plaque '+b.plate+'\nChauffeur : '+b.drv+'\nPassagers : '+b.pax.join(', ')+(b.tel?'\nTéléphone : '+b.tel:'')+(b.mid?'\nCarte : '+b.mid:'')}
+function okFx(sub){
+  var o=document.getElementById('okfx');if(o)o.remove();
+  var d='';for(var k=0;k<14;k++){var a=k*360/14+(k%2?8:0),r=70+(k%3)*18;d+='<i style="--a:'+a+'deg;--d:'+r+'px"></i>'}
+  o=document.createElement('div');o.id='okfx';o.setAttribute('role','status');
+  o.innerHTML='<div class="ring"><svg viewBox="0 0 132 132"><circle class="c1" cx="66" cy="66" r="60"/><circle class="c2" cx="66" cy="66" r="60"/><path class="ck" d="M42 68l17 17 31-36"/></svg><span class="pulse"></span>'+d+'</div><b>Réservation confirmée</b><small>'+(sub||'')+'</small>';
+  document.body.appendChild(o);
+  var done=function(){if(!o.parentNode)return;o.classList.add('out');setTimeout(function(){o.remove()},460)};
+  o.onclick=done;setTimeout(done,2600);
+  try{navigator.vibrate&&navigator.vibrate([18,40,28])}catch(e){}
+}
 function showPass(b,fresh){
+  if(fresh)okFx((CLS[b.cls]||'')+' · '+ap(b.from).city+' vers '+ap(b.to).city);
   var o=S.ov[b.key],warn=o&&o.s==='cancelled'?'<p class="err">Cette course a été annulée par la compagnie.</p>':o&&o.s==='delayed'?'<p class="err" style="color:var(--warn)">Course retardée de '+o.delay+' minutes.</p>':'';
   openOv((fresh?'<h3>Réservation confirmée</h3><p class="hint">'+(b.mid?'+'+num(b.miles)+' points ajoutés à ta carte. ':'')+'Garde ta référence.</p>':'<h3>Réservation</h3>')+warn+
   '<div class="pass"><div class="hd"><span>BON DE COURSE</span><span>'+esc((CLS[b.cls]||'').toUpperCase())+'</span></div><div class="bd"><div class="big"><span>'+esc(ap(b.from).city)+'</span><svg><use href="#car"/></svg><span>'+esc(ap(b.to).city)+'</span></div><div style="grid-column:span 2"><small>Passagers</small><b>'+esc(b.pax.join(', '))+'</b></div>'+(b.tel?'<div style="grid-column:span 2"><small>Téléphone</small><b>'+esc(b.tel)+'</b></div>':'')+(b.note?'<div style="grid-column:span 2"><small>Précision</small><b>'+esc(b.note)+'</b></div>':'')+'<div><small>Date</small><b>'+esc(b.date)+'</b></div><div><small>Course</small><b>'+(b.kind==='dispo'?'Mise à disposition · '+b.hours+' h':esc(b.no))+'</b></div><div><small>Prise en charge</small><b>'+hm(b.dep)+'</b></div><div><small>'+(b.kind==='dispo'?'Fin prévue':'Arrivée prévue')+'</small><b>'+hm(b.arr%1440)+'</b></div><div><small>Chauffeur</small><b>'+esc(b.drv)+'</b></div><div><small>Véhicule · plaque</small><b>'+esc(b.ac)+' · '+esc(b.plate)+'</b></div><div><small>Référence</small><b>'+esc(b.ref)+'</b></div><div><small>Statut</small><b>'+esc(b.st)+'</b></div>'+(b.mid?'<div style="grid-column:span 2"><small>Carte du Cercle</small><b>'+esc(b.mid)+'</b></div>':'')+'</div><div class="bars" aria-hidden="true"></div></div>'+
