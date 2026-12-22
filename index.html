@@ -621,7 +621,10 @@ header.top .chip-m{flex:none;min-width:42px;aspect-ratio:1}
 .pg-h{background:linear-gradient(135deg,#0d0d10,#2c2415);padding:56px 0 48px;text-align:left}
 .pg-h h1{font-weight:700;letter-spacing:-.04em;line-height:1.04}
 /* fenêtres : feuilles iOS */
-.ov{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(17,16,18,.42)}
+.ov{background:rgba(17,16,18,.5);overscroll-behavior:contain}
+.ov.on.kb{inset:auto;left:0;right:0;overflow:hidden}
+.ov.on.kb .dlg{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:none;scroll-padding-bottom:20px}
+body.ovl{overflow:hidden}
 .dlg{border-radius:30px;box-shadow:0 40px 100px -30px rgba(0,0,0,.5);animation:sheet .5s var(--sp)}
 @keyframes sheet{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
 .toast{background:rgba(40,36,30,.86);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:999px;padding:12px 22px;font-weight:600;box-shadow:0 12px 40px -10px rgba(0,0,0,.4)}
@@ -888,6 +891,21 @@ var ovEl=$('#ov'),dlg=$('#dlg');
 function openOv(h){dlg.innerHTML='<button class="x" type="button" aria-label="Fermer" data-act="close">×</button>'+h;ovEl.classList.add('on')}
 function closeOv(){ovEl.classList.remove('on')}
 ovEl.addEventListener('click',function(e){if(e.target===ovEl)closeOv()});
+(function(){
+  var vv=window.visualViewport;
+  function fit(){
+    if(!ovEl.classList.contains('on')){ovEl.classList.remove('kb');ovEl.style.top=ovEl.style.height='';return}
+    if(!vv)return;
+    var kbd=window.innerHeight-vv.height-vv.offsetTop>80||window.innerHeight-vv.height>80;
+    if(kbd||vv.offsetTop>0){ovEl.classList.add('kb');ovEl.style.top=vv.offsetTop+'px';ovEl.style.height=vv.height+'px'}
+    else{ovEl.classList.remove('kb');ovEl.style.top=ovEl.style.height=''}
+  }
+  if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+  new MutationObserver(function(){document.body.classList.toggle('ovl',ovEl.classList.contains('on'));fit()}).observe(ovEl,{attributes:true,attributeFilter:['class']});
+  dlg.addEventListener('focusin',function(e){var t=e.target;if(!/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+    setTimeout(function(){fit();try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},320)});
+})();
+
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeOv()});
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
